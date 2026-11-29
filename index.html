@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
 <style>
-/* Раскладка: стиль баннера канала «Миша в кубе» — ночной фон с сеткой, фиолетовый акцент, три варианта рядом (на телефоне друг под другом), ниже общие условия и путь после оплаты. Один тёмный вид намеренно. */
+/* Раскладка: стиль баннера канала «Миша в кубе» — ночной фон с сеткой, розовый неон (палитра роликов, цвет.json «ночной неон»), три варианта рядом (на телефоне друг под другом), ниже общие условия и путь после оплаты. Один тёмный вид намеренно. */
 :root{
-  --bg:#0b0a14; --bg2:#12101f; --card:#15132a; --line:#2a2647;
-  --fg:#f4f3fb; --muted:#a9a6c2; --accent:#a996ff; --accent-ink:#120f24; --glow:rgba(169,150,255,.28);
+  --bg:#0D0B17; --bg2:#1B1430; --card:#17132A; --line:#2A2440;
+  --fg:#FFFFFF; --muted:#A9A3C2; --accent:#FF2E88; --accent-ink:#FFFFFF; --glow:rgba(255,46,136,.30); --grad:linear-gradient(135deg,#FF2E88,#FF8A3D);
   --display:"Unbounded","Helvetica Neue",Arial,sans-serif;
   --body:"Onest","Helvetica Neue",Arial,sans-serif;
   color-scheme:dark;
@@ -43,8 +43,8 @@ h1 em{font-style:normal;color:var(--accent)}
 /* тарифы */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:start}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.plan.best{border:2px solid var(--accent);box-shadow:0 0 70px var(--glow);background:linear-gradient(180deg,#1d1840 0%,var(--card) 45%)}
-.tag{position:absolute;top:-13px;left:22px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.plan.best{border:2px solid var(--accent);box-shadow:0 0 70px var(--glow);background:linear-gradient(180deg,#2A1430 0%,var(--card) 45%)}
+.tag{position:absolute;top:-13px;left:22px;background:var(--grad);color:var(--accent-ink);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
 .num{color:var(--muted);font-size:14px;font-weight:500}
 .name{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;margin:4px 0 6px}
 .for{color:var(--muted);margin:0;font-size:15px}
@@ -66,10 +66,10 @@ summary::after{content:" ↓"}
 details[open] summary::after{content:" ↑"}
 .roles{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px;font-size:14px;color:var(--muted)}
 .roles b{color:var(--fg);font-weight:600}
-.why{background:rgba(169,150,255,.08);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.why{background:rgba(255,46,136,.08);border-radius:14px;padding:12px 14px;font-size:14.5px}
 .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:12px 16px;border-radius:16px;text-decoration:none;font-weight:700;font-size:17px;text-align:center;transition:transform .15s,box-shadow .15s}
 .btn small{font-weight:500;font-size:14px;opacity:.8}
-.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.main{background:var(--grad);color:var(--accent-ink)}
 .btn.ghost{border:1.5px solid var(--accent);color:var(--fg)}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px var(--glow)}
 .btn:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
@@ -79,7 +79,7 @@ details[open] summary::after{content:" ↑"}
 /* общие условия */
 .terms{margin-top:56px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
 .term{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--bg)}
-.term.gift{border-color:var(--accent);background:linear-gradient(135deg,#221c4a,var(--bg) 70%)}
+.term.gift{border-color:var(--accent);background:linear-gradient(135deg,#2E1428,var(--bg) 70%)}
 .term .k{font-family:var(--display);font-weight:700;font-size:22px;margin:6px 0 8px;line-height:1.15}
 .term p{margin:0;color:var(--muted);font-size:15px}
 .term p b{color:var(--fg);font-weight:600}
@@ -155,7 +155,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
           <li><b>Бот в Telegram</b><span class="sub">Кидаешь голосовое с телефона, помощники разбирают его на задачи и идеи</span></li>
           <li><b>Личный Zoom со мной про смыслы</b><span class="sub">Твоя большая цель и то, что цепляет твоих клиентов, кладём в команду</span></li>
           <li><b>Установка на твоём компьютере</b><span class="sub">Работает в ChatGPT или Claude, данные остаются у тебя</span></li>
-          <li><b>ТО-0 через 14 дней</b><span class="sub">Техническое обновление: проверяем и дорабатываем по первым неделям</span></li>
+          <li><b>ТО-0 через 14 дней: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</b><span class="sub">Техническое обновление: проверяем и дорабатываем по первым неделям</span></li>
         </ul>
       </div>
       <a class="btn main" href="https://link.payform.ru/?paymentLinkId=667d79c1-8d59-41e1-8adc-7582cc005361" data-pay="komanda">Оплатить Команду³<small>100 000 ₽ или рассрочка</small></a>
@@ -187,7 +187,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
           <li><b>Статистика и комментарии</b><span class="sub">Что зашло и что дальше, ответы зрителям, тёплых — в заявки</span></li>
           <li><b>Свет, звук, камера под бюджет</b><span class="sub">Три комплекта и как их поставить</span></li>
           <li><b>Бот-копилка идей</b><span class="sub">Идея пришла в дороге: голосовое боту, через минуту она в плане</span></li>
-          <li><b>Личный Zoom со мной, установка и ТО-0 через 14 дней</b><span class="sub">Так же, как в Команде³</span></li>
+          <li><b>Личный Zoom со мной и установка</b><span class="sub">Так же, как в Команде³. ТО-0: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</span></li>
         </ul>
         <details>
           <summary>Все 12 помощников</summary>
@@ -232,7 +232,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
           <li><b>Одна папка и один бот</b><span class="sub">Голосовое уходит в нужное место само: задача — помощникам бизнеса, идея ролика — в контент-план</span></li>
           <li><b>Медиа знает твой бизнес</b><span class="sub">Ролики строятся на твоих настоящих объектах, клиентах и вопросах из заявок</span></li>
           <li><b>Один Zoom про смыслы на оба комплекта</b><span class="sub">Смыслы одни и те же и в работе, и в роликах</span></li>
-          <li><b>Одна установка и ТО-0 через 14 дней</b><span class="sub">На всё сразу</span></li>
+          <li><b>Одна установка на всё сразу</b><span class="sub">ТО-0 через 14 дней: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</span></li>
         </ul>
       </div>
       <div class="why"><b>Почему советую.</b> Команда³ освобождает время, Медиа превращает его в ролики. Ролики приводят клиентов, а заявки разбирает Команда³. По отдельности каждый работает, вместе они замыкают круг.</div>
@@ -244,13 +244,13 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
   <section class="terms" aria-label="Условия для всех вариантов">
     <div class="term gift">
       <div class="small-eyebrow">Если решаешь сегодня</div>
-      <div class="k">Бесплатное ТО через 3 месяца</div>
-      <p>Оплачиваешь в день, когда получил эту ссылку, — через 3 месяца бесплатно делаем техническое обновление: <b>новые помощники, которые за это время появились в твоей нише, и подгонка под изменения в бизнесе.</b> Обычно разовое ТО стоит 20 000 ₽.</p>
+      <div class="k">ТО-0 <s>20 000 ₽</s> 0 ₽</div>
+      <p>Оплачиваешь в день, когда получил эту ссылку, — через 14 дней после установки бесплатно делаем ТО-0: <b>проверяем, как работают помощники, и дорабатываем их по твоим первым неделям.</b> Если оплачиваешь позже, ТО-0 стоит 20 000 ₽.</p>
     </div>
     <div class="term">
-      <div class="small-eyebrow">Гарантия</div>
+      <div class="small-eyebrow">Если не подошло</div>
       <div class="k">Возврат 14 дней</div>
-      <p>Пустых обещаний не даю. Если за 14 дней поймёшь, что не твоё, <b>верну деньги</b>. На 10–13-й день созвонимся на ТО-0, чтобы всё работало до конца этого срока.</p>
+      <p>Пустых обещаний не даю. Если за 14 дней поймёшь, что не твоё, <b>верну деньги</b>.</p>
     </div>
     <div class="term">
       <div class="small-eyebrow">Оплата</div>
@@ -266,7 +266,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
       <li><b>Анкета</b><span>Факты о бизнесе: чем занимаешься, кто клиенты, что съедает время</span></li>
       <li><b>Zoom про смыслы</b><span>Лично со мной: твоя цель, твой голос, что цепляет твоих клиентов</span></li>
       <li><b>Установка</b><span>Моя команда ставит помощников, первый результат — на твоих данных</span></li>
-      <li><b>ТО-0</b><span>Через 10–14 дней проверяем и дорабатываем по первым неделям</span></li>
+      <li><b>ТО-0</b><span>Через 14 дней проверяем и дорабатываем по первым неделям. Бесплатно при оплате сегодня</span></li>
     </ol>
   </section>
 
