@@ -337,7 +337,7 @@ function payHref(kind, id){ return PAY[kind] || (BOT + kind.replace("_","-") + "
 grid.innerHTML = A.map(a => `
   <article class="card" data-g="${a.g}" ${a.n ? 'data-n="1"' : ""}>
     <div class="ph" data-open="${a.id}">
-      <img src="${a.id}.jpg?v=3" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
+      <img src="${a.id}.jpg?v=4" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
       <span class="ai">ИИ-аватар</span>
       <span class="play">${svgPlay}</span>
       <div class="ov"><div class="nm">${a.name}, ${yrs(a.age)}</div><div class="rl">${a.role}</div></div>
@@ -359,7 +359,7 @@ document.querySelectorAll("[data-voice]").forEach(b => b.onclick = e => {
   e.stopPropagation();
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); }
   if (playingBtn === b) { playingBtn = null; return; }
-  audio = new Audio(b.dataset.voice + ".mp3?v=3"); audio.play(); playingBtn = b; b.classList.add("playing");
+  audio = new Audio(b.dataset.voice + ".mp3?v=4"); audio.play(); playingBtn = b; b.classList.add("playing");
   audio.onended = () => { b.classList.remove("playing"); playingBtn = null; };
 });
 
@@ -367,7 +367,7 @@ const modal = document.getElementById("modal"), mv = document.getElementById("mv
 function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
-  mv.src = id + ".mp4?v=3"; mv.poster = id + ".jpg?v=3";
+  mv.src = id + ".mp4?v=4"; mv.poster = id + ".jpg?v=4";
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
     <h3>ИИ-аватар ${a.name}, ${yrs(a.age)}</h3>
