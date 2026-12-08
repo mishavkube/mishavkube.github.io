@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аватар³ - ИИ-лицо вашего бизнеса</title>
+<meta name="description" content="Готовые ИИ-аватары для бизнеса: ведут соцсети, отвечают клиентам в чат-боте своим голосом, поздравляют. Выберите своего.">
+<meta property="og:title" content="Аватар³ - ИИ-лицо вашего бизнеса">
+<meta property="og:description" content="6 готовых ИИ-аватаров: послушайте голос, посмотрите приветствие и выберите своего.">
+<meta property="og:image" content="nikita.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0B17; --bg2:#1B1430; --card:#17132A; --line:#2A2440;
+  --fg:#FFFFFF; --muted:#A9A3C2; --accent:#FF2E88; --glow:rgba(255,46,136,.30);
+  --grad:linear-gradient(135deg,#FF2E88,#FF8A3D);
+  --display:"Unbounded","Helvetica Neue",Arial,sans-serif;
+  --body:"Onest","Helvetica Neue",Arial,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(255,46,136,.16),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(120,80,255,.14),transparent 60%)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 18px;text-wrap:balance}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,34px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:680px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:720px}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;cursor:pointer;text-decoration:none;
+  font-family:var(--body);font-weight:700;font-size:16px;padding:15px 24px;border-radius:16px;transition:transform .15s,box-shadow .2s;text-align:center}
+.btn small{font-weight:500;font-size:13px;opacity:.85}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 10px 30px var(--glow)}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 14px 40px var(--glow)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero .row{margin-top:28px}
+.hero-strip{display:flex;gap:10px;margin-top:38px;overflow:hidden}
+.hero-strip img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid rgba(255,255,255,.14)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+.facts b{color:#fff;font-family:var(--display);font-weight:600;font-size:20px;display:block}
+
+/* filter */
+.filters{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font:600 14px var(--body)}
+.chip.on{background:#fff;color:#0D0B17;border-color:#fff}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,46,136,.5)}
+.ph{position:relative;aspect-ratio:4/5;background:#120f22;cursor:pointer;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.03)}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(13,11,23,.92))}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(12px);display:grid;place-items:center;z-index:2;transition:transform .2s}
+.ph:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.play svg{width:26px;height:26px;margin-left:4px;fill:#fff}
+.ai{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(13,11,23,.6);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.ov{position:absolute;left:18px;right:18px;bottom:14px;z-index:2}
+.ov .nm{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1}
+.ov .rl{color:#e9e6f5;font-size:15px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.voice{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:#fff;font:500 14px var(--body);text-align:left;width:100%}
+.voice .ic{width:34px;height:34px;flex:none;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.voice .ic svg{width:14px;height:14px;fill:#fff}
+.voice.playing .ic{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,46,136,.18)}}
+.voice span small{display:block;color:var(--muted);font-size:12.5px}
+.for{font-size:14px;color:var(--muted)}
+.for b{color:#fff;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{font-style:normal;font-size:12.5px;padding:4px 10px;border-radius:999px;background:rgba(255,46,136,.10);color:#ffc2dc;border:1px solid rgba(255,46,136,.25)}
+.card .btn{margin-top:auto;width:100%}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.f .e{font-size:26px}
+.f h3{font-size:17px;margin:8px 0 6px}
+.f p{color:var(--muted);font-size:14.5px}
+.formats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.formats span{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:24px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--muted);font-size:14.5px}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-weight:700;color:var(--accent);font-size:22px;margin-bottom:8px}
+.steps li b{color:#fff;display:block;margin-bottom:4px;font-size:16px}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:26px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.p.best{border-color:rgba(255,46,136,.6);box-shadow:0 0 0 1px rgba(255,46,136,.25),0 20px 60px rgba(255,46,136,.12);position:relative}
+.p.best::before{content:"Выгоднее";position:absolute;top:-12px;right:20px;background:var(--grad);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.p .nm{font-family:var(--display);font-weight:700;font-size:24px}
+.p .sum{font-family:var(--display);font-weight:600;font-size:32px}
+.p ul{list-style:none;display:flex;flex-direction:column;gap:8px;color:#e4e0f2;font-size:15px}
+.p li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+.p .btn{margin-top:auto}
+
+/* honest */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{font-size:17px;margin-bottom:10px}
+.box ul{padding-left:18px;color:var(--muted);font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::after{content:"+";float:right;color:var(--accent);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,5,12,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:880px;width:100%;max-height:94vh;overflow:auto;display:grid;grid-template-columns:minmax(0,360px) 1fr}
+.sheet video{width:100%;height:100%;max-height:94vh;object-fit:cover;background:#000;display:block;border-radius:24px 0 0 24px}
+.sheet .in{padding:26px;display:flex;flex-direction:column;gap:14px}
+.sheet .x{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(13,11,23,.6);color:#fff;font-size:22px;cursor:pointer;z-index:3}
+.sheet h3{font-family:var(--display);font-size:28px;line-height:1.1}
+.sheet .q{color:var(--muted);font-size:14.5px}
+.sheet .btn{width:100%}
+.sheet .say{background:rgba(255,255,255,.05);border-left:3px solid var(--accent);padding:10px 14px;border-radius:10px;font-size:15px}
+@media (max-width:720px){
+  .sheet{grid-template-columns:1fr}
+  .sheet video{border-radius:24px 24px 0 0;height:58vh;max-height:58vh;object-fit:contain}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <span class="tag">Аватар³ · команда «Миша в кубе»</span>
+  <h1>ИИ-лицо вашего бизнеса. <em>Даже если вы не любите камеру</em></h1>
+  <p class="lead">Выберите готового аватара: он говорит своим голосом, ведёт соцсети, отвечает клиентам в чат-боте и поздравляет их с праздниками. Нажмите на фото - аватар поздоровается.</p>
+  <div class="row">
+    <a class="btn main" href="#catalog">Выбрать аватара</a>
+    <a class="btn ghost" href="#price">Цены</a>
+  </div>
+  <div class="facts">
+    <div><b>6</b>готовых аватаров</div>
+    <div><b>3 + 3</b>мужчины и женщины</div>
+    <div><b>25-55</b>лет, разные ниши</div>
+    <div><b>фото · видео · голос</b>в каждом</div>
+  </div>
+</header>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2>Каталог аватаров</h2>
+    <p class="sub">У каждого свой возраст, характер и голос. Имя, одежду и фон подстроим под ваш бизнес.</p>
+    <div class="filters">
+      <button class="chip on" data-f="all">Все</button>
+      <button class="chip" data-f="m">Мужчины</button>
+      <button class="chip" data-f="w">Женщины</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="can">
+  <div class="wrap">
+    <h2>Что умеет аватар</h2>
+    <p class="sub">Аватар берёт на себя 80-90% рутины. Вам остаётся 10-15 минут в день: сказать «да» на готовое и ответить на то, что он передаст вам.</p>
+    <div class="feat">
+      <div class="f"><div class="e">💬</div><h3>Отвечает в чат-боте</h3><p>Клиент пишет ночью или в выходной - аватар отвечает, записывает, напоминает. Голосом и текстом.</p></div>
+      <div class="f"><div class="e">📱</div><h3>Ведёт соцсети</h3><p>Посты с обложками, рилсы и шортсы, голосовые к постам. От своего лица, каждый день.</p></div>
+      <div class="f"><div class="e">🤝</div><h3>Общается с клиентами</h3><p>Приветствует новых, напоминает о записи, собирает отзывы, отвечает на простые комментарии.</p></div>
+      <div class="f"><div class="e">👥</div><h3>Помогает с командой</h3><p>Объявления, напоминания и инструкции сотрудникам голосом и коротким видео.</p></div>
+      <div class="f"><div class="e">🎉</div><h3>Поздравляет</h3><p>Видео-открытки к Новому году, 8 Марта, дню рождения клиента. По имени.</p></div>
+      <div class="f"><div class="e">🏷️</div><h3>Представляет компанию</h3><p>Приветствие на сайте и в боте, видео о ваших услугах, представительские открытки.</p></div>
+    </div>
+    <div class="formats"><span>📸 Фото в разных образах</span><span>🎬 Говорящее видео</span><span>🎙️ Свой голос</span><span>✍️ Тексты вашим тоном</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><b>Выбираете</b>Аватара из каталога или заказываете нового под ваш бизнес.</li>
+      <li><b>Анкета в боте</b>Ниша, имя, одежда, фон, характер речи. Без долгих созвонов.</li>
+      <li><b>Подгоняем</b>Образы и голос. Нового аватара - из 5 вариантов лица и 3 проб голоса.</li>
+      <li><b>Встраиваем</b>Аватар выходит в ваш Telegram, соцсети и чат-бот и начинает работать.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2>Сколько стоит</h2>
+    <p class="sub">Оплата через Продамус: картой, СБП или в рассрочку.</p>
+    <div class="prices">
+      <div class="p">
+        <div class="nm">Аватар³</div>
+        <div class="sum">100 000 ₽</div>
+        <ul>
+          <li>Готовый аватар из каталога или новый под вас</li>
+          <li>Имя, голос, 3 образа: рабочий, повседневный, праздничный</li>
+          <li>Видео-приветствие и набор фото для соцсетей</li>
+          <li>Паспорт аватара: как делать новые фото и видео</li>
+        </ul>
+        <a class="btn ghost" data-pay="avatar" href="#">Купить Аватар³<small>100 000 ₽ или рассрочка</small></a>
+      </div>
+      <div class="p best">
+        <div class="nm">Аватар³ + Медиа³</div>
+        <div class="sum">150 000 ₽</div>
+        <ul>
+          <li>Всё из «Аватар³»</li>
+          <li>Медиа³: ИИ-помощники для контента ставим к вам</li>
+          <li>Аватар сразу встроен в бизнес: Telegram, рилсы и шортсы, чат-бот</li>
+          <li>Посты, обложки и голосовые от лица аватара каждый день</li>
+        </ul>
+        <a class="btn main" data-pay="avatar_media" href="#">Купить Аватар³ + Медиа³<small>150 000 ₽ или рассрочка</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="honest">
+  <div class="wrap">
+    <h2>Честно о том, что аватар может</h2>
+    <div class="two">
+      <div class="box"><h3>✅ Делает сам</h3><ul>
+        <li>Посты с обложками и голосовыми</li>
+        <li>Короткие видео до 30-60 секунд</li>
+        <li>Открытки и поздравления по имени</li>
+        <li>Ответы на частые вопросы и запись в чат-боте</li>
+      </ul></div>
+      <div class="box"><h3>🙋 Передаёт вам</h3><ul>
+        <li>Сложные вопросы, цены по ситуации, жалобы</li>
+        <li>Живые эфиры и реакцию «здесь и сейчас»</li>
+        <li>Длинные ролики: технически можно, но дорого и заметно</li>
+        <li>Финальное «да» на публикации</li>
+      </ul></div>
+    </div>
+    <p class="sub" style="margin-top:18px">Аватар всегда помечен как ИИ-помощник и не выдаёт себя за живого человека. Работаем в белую.</p>
+
+    <h2 style="margin-top:40px">Вопросы</h2>
+    <details><summary>Можно аватара не из каталога?</summary><p>Да. Создадим нового под ваш бизнес: 5 вариантов лица по вашей анкете и до двух кругов правок, голос - 3 пробы и до двух кругов правок.</p></details>
+    <details><summary>Можно аватара с моим лицом?</summary><p>Да, цифровой двойник по вашим фото и записи голоса, с вашим письменным согласием. Напишите в бот - обсудим.</p></details>
+    <details><summary>Нужны ли платные сервисы?</summary><p>Для голоса и говорящего видео нужны подписки на ИИ-сервисы. Первый месяц закладываем в пакет, дальше вы платите за них сами.</p></details>
+    <details><summary>Что если я передумаю?</summary><p>Условия возврата прописаны в оферте на странице оплаты. Если сомневаетесь - сначала напишите в бот, ответим на вопросы до оплаты.</p></details>
+    <div class="row" style="margin-top:22px">
+      <a class="btn main" id="ask" href="https://t.me/Komanda3_bot?start=komanda__avatar">Задать вопрос в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Аватар³ · команда «Миша в кубе». Все аватары созданы ИИ, совпадения с реальными людьми случайны.</div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="sheet" style="position:relative">
+    <button class="x" id="close" aria-label="Закрыть">×</button>
+    <video id="mv" playsinline controls preload="none"></video>
+    <div class="in" id="mi"></div>
+  </div>
+</div>
+
+<script>
+// Ссылки оплаты Продамуса. Пока пусто - кнопка ведёт в бот.
+const PAY = {
+  avatar: "",        // Аватар³ 100 000 ₽ - вставить link.payform.ru/?paymentLinkId=...
+  avatar_media: ""   // Аватар³ + Медиа³ 150 000 ₽
+};
+const BOT = "https://t.me/Komanda3_bot?start=komanda__";
+
+const A = [
+  {id:"nikita", g:"m", name:"Никита", age:32, role:"Мастер автосервиса",
+   voice:"уверенно, чётко, с энергией", say:"Здравствуйте! Я Никита. Запишу вашу машину на ремонт за минуту.",
+   tags:["автосервис","шиномонтаж","ремонт техники","автомойка"]},
+  {id:"viktor", g:"m", name:"Виктор", age:48, role:"Прораб",
+   voice:"спокойно, глубоко, по делу", say:"Добрый день, я Виктор. Посчитаю ваш ремонт и отвечу на любой вопрос.",
+   tags:["стройка","ремонт","окна и кровля","загородные дома"]},
+  {id:"oleg", g:"m", name:"Олег", age:40, role:"Консультант",
+   voice:"спокойно, экспертно, деловой тон", say:"Добрый день, я Олег. Разберу ваш вопрос и запишу на консультацию.",
+   tags:["юристы","бухгалтерия","недвижимость","страхование"]},
+  {id:"liza", g:"w", name:"Лиза", age:25, role:"Мастер красоты",
+   voice:"дружелюбно, тепло, с улыбкой", say:"Привет! Я Лиза. Подберу удобное время и напомню накануне.",
+   tags:["салоны","ногти и брови","косметология","барбершоп"]},
+  {id:"marina", g:"w", name:"Марина", age:35, role:"Доктор",
+   voice:"тепло, мягко, спокойно", say:"Здравствуйте, я Марина. Запишу вас к врачу и спокойно всё объясню.",
+   tags:["стоматология","клиники","косметология","ветеринария"]},
+  {id:"tatyana", g:"w", name:"Татьяна", age:52, role:"Хозяйка кафе",
+   voice:"мягко, по-домашнему, уютно", say:"Добрый день, я Татьяна. Расскажу, что сегодня свежего, и приму заказ.",
+   tags:["кафе и пекарни","магазины","детские студии","гостевые дома"]}
+];
+
+const svgPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
+const svgWave = '<svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg>';
+const yrs = n => n + " " + ((n%10===1&&n%100!==11)?"год":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"года":"лет");
+const grid = document.getElementById("grid");
+let audio = null, playingBtn = null;
+
+function payHref(kind, id){ return PAY[kind] || (BOT + kind.replace("_","-") + "-" + id); }
+
+grid.innerHTML = A.map(a => `
+  <article class="card" data-g="${a.g}">
+    <div class="ph" data-open="${a.id}">
+      <img src="${a.id}.jpg" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
+      <span class="ai">ИИ-аватар</span>
+      <span class="play">${svgPlay}</span>
+      <div class="ov"><div class="nm">${a.name}, ${yrs(a.age)}</div><div class="rl">${a.role}</div></div>
+    </div>
+    <div class="body">
+      <button class="voice" data-voice="${a.id}"><span class="ic">${svgWave}</span><span>Послушать голос<small>${a.voice}</small></span></button>
+      <div class="for"><b>Идеально для:</b></div>
+      <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
+      <button class="btn main" data-open="${a.id}">Выбрать ${a.name === "Олег" ? "Олега" : a.name === "Виктор" ? "Виктора" : a.name === "Никита" ? "Никиту" : a.name === "Лиза" ? "Лизу" : a.name === "Марина" ? "Марину" : "Татьяну"}</button>
+    </div>
+  </article>`).join("");
+
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+  document.querySelectorAll(".card").forEach(k => k.style.display = (c.dataset.f === "all" || k.dataset.g === c.dataset.f) ? "" : "none");
+});
+
+document.querySelectorAll("[data-voice]").forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); }
+  if (playingBtn === b) { playingBtn = null; return; }
+  audio = new Audio(b.dataset.voice + ".mp3"); audio.play(); playingBtn = b; b.classList.add("playing");
+  audio.onended = () => { b.classList.remove("playing"); playingBtn = null; };
+});
+
+const modal = document.getElementById("modal"), mv = document.getElementById("mv"), mi = document.getElementById("mi");
+function openA(id){
+  const a = A.find(x => x.id === id);
+  if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
+  mv.src = id + ".mp4"; mv.poster = id + ".jpg";
+  mi.innerHTML = `
+    <span class="tag">ИИ-аватар</span>
+    <h3>${a.name}, ${yrs(a.age)}</h3>
+    <div class="q">${a.role} · голос: ${a.voice}</div>
+    <div class="say">«${a.say}»</div>
+    <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
+    <div class="q">Имя, одежду, фон и текст подстроим под ваш бизнес. Аватар ведёт соцсети, отвечает клиентам в чат-боте и поздравляет их.</div>
+    <a class="btn main" href="${payHref("avatar_media", id)}" target="_blank" rel="noopener">Аватар³ + Медиа³<small>150 000 ₽ · сразу встроим в бизнес</small></a>
+    <a class="btn ghost" href="${payHref("avatar", id)}" target="_blank" rel="noopener">Только Аватар³<small>100 000 ₽</small></a>
+    <a class="q" href="${BOT}avatar-${id}" target="_blank" rel="noopener" style="text-align:center">Есть вопрос? Напишите в Telegram</a>`;
+  modal.classList.add("on"); document.body.style.overflow = "hidden";
+  mv.play().catch(()=>{});
+}
+function closeM(){ modal.classList.remove("on"); mv.pause(); document.body.style.overflow = ""; }
+document.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openA(el.dataset.open));
+document.getElementById("close").onclick = closeM;
+modal.onclick = e => { if (e.target === modal) closeM(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+document.querySelectorAll("[data-pay]").forEach(b => { b.href = payHref(b.dataset.pay, "price"); b.target = "_blank"; b.rel = "noopener"; });
+</script>
+</body>
+</html>
