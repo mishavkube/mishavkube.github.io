@@ -329,7 +329,7 @@ grid.innerHTML = A.map(a => `
       <button class="voice" data-voice="${a.id}"><span class="ic">${svgWave}</span><span>Послушать голос<small>${a.voice}</small></span></button>
       <div class="for"><b>Идеально для:</b></div>
       <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
-      <button class="btn main" data-open="${a.id}">Выбрать ${a.name === "Олег" ? "Олега" : a.name === "Виктор" ? "Виктора" : a.name === "Никита" ? "Никиту" : a.name === "Лиза" ? "Лизу" : a.name === "Марина" ? "Марину" : a.name === "Таня" ? "Таню" : a.name === "Ваня" ? "Ваню" : "Дашу"}</button>
+      <button class="btn main" data-open="${a.id}">Выбрать: ИИ-аватар ${a.name}</button>
     </div>
   </article>`).join("");
 
@@ -353,7 +353,7 @@ function openA(id){
   mv.src = id + ".mp4?v=2"; mv.poster = id + ".jpg?v=2";
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
-    <h3>${a.name}, ${yrs(a.age)}</h3>
+    <h3>ИИ-аватар ${a.name}, ${yrs(a.age)}</h3>
     <div class="q">${a.role} · голос: ${a.voice}</div>
     <div class="say">«${a.say}»</div>
     <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
