@@ -6,7 +6,7 @@
 <title>Аватар³ - ИИ-лицо вашего бизнеса</title>
 <meta name="description" content="Готовые ИИ-аватары для бизнеса: ведут соцсети, отвечают клиентам в чат-боте своим голосом, поздравляют. Выберите своего.">
 <meta property="og:title" content="Аватар³ - ИИ-лицо вашего бизнеса">
-<meta property="og:description" content="13 готовых ИИ-аватаров: послушайте голос, посмотрите приветствие и выберите своего.">
+<meta property="og:description" content="24 готовых ИИ-аватара: послушайте голос, посмотрите приветствие и выберите своего.">
 <meta property="og:image" content="nikita.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,34px);l
 /* filter */
 .filters{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
 .chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font:600 14px var(--body)}
+.morewrap{text-align:center;margin-top:26px}
 .chip.on{background:#fff;color:#0D0B17;border-color:#fff}
 
 /* cards */
@@ -153,9 +154,9 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
     <a class="btn ghost" href="#price">Цены</a>
   </div>
   <div class="facts">
-    <div><b>13</b>готовых аватаров</div>
-    <div><b>7 + 6</b>парни и девушки</div>
-    <div><b>20-29</b>лет, молодые и живые</div>
+    <div><b>24</b>готовых аватара</div>
+    <div><b>12 + 12</b>мужчины и женщины</div>
+    <div><b>20-58</b>лет, от молодых до опытных</div>
     <div><b>фото · видео · голос</b>в каждом</div>
   </div>
 </header>
@@ -166,11 +167,15 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
     <p class="sub">У каждого своя внешность, характер и голос. Имя, национальность, одежду и фон подстроим под ваш бизнес.</p>
     <div class="filters">
       <button class="chip on" data-f="all">Все</button>
-      <button class="chip" data-f="m">Мужчины</button>
-      <button class="chip" data-f="w">Женщины</button>
+      <button class="chip" data-f="gm">Мужчины</button>
+      <button class="chip" data-f="gw">Женщины</button>
+      <button class="chip" data-f="y">20-29 лет</button>
+      <button class="chip" data-f="m">30-45 лет</button>
+      <button class="chip" data-f="o">46+</button>
       <button class="chip" data-f="n">Разные народы</button>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="morewrap"><button class="btn ghost" id="more">Показать ещё 12 аватаров</button></div>
   </div>
 </section>
 
@@ -298,46 +303,82 @@ const PAY = {
 const BOT = "https://t.me/Komanda3_bot?start=komanda__";
 
 const A = [
-  {id:"nikita", g:"m", name:"Никита", age:23, role:"Мастер автосервиса",
+  {id:"nikita", g:"m", a:"y", name:"Никита", age:23, role:"Мастер автосервиса",
    voice:"уверенно, чётко, с энергией", say:"Здравствуйте! Я Никита. Запишу вашу машину на ремонт за минуту.",
    tags:["автосервис","шиномонтаж","ремонт техники","автомойка"]},
-  {id:"viktor", g:"m", name:"Виктор", age:29, role:"Прораб",
+  {id:"viktor", g:"m", a:"y", name:"Виктор", age:29, role:"Прораб",
    voice:"уверенно, спокойно, по делу", say:"Добрый день, я Виктор. Посчитаю ваш ремонт и отвечу на любой вопрос.",
    tags:["стройка","ремонт","окна и кровля","загородные дома"]},
-  {id:"oleg", g:"m", name:"Олег", age:27, role:"Консультант",
+  {id:"oleg", g:"m", a:"y", name:"Олег", age:27, role:"Консультант",
    voice:"дружелюбно, чётко, профессионально", say:"Добрый день, я Олег. Разберу ваш вопрос и запишу на консультацию.",
    tags:["юристы","бухгалтерия","недвижимость","страхование"]},
-  {id:"liza", g:"w", name:"Лиза", age:20, role:"Мастер красоты",
+  {id:"liza", g:"w", a:"y", name:"Лиза", age:20, role:"Мастер красоты",
    voice:"дружелюбно, тепло, с улыбкой", say:"Привет! Я Лиза. Подберу удобное время и напомню накануне.",
    tags:["салоны","ногти и брови","косметология","барбершоп"]},
-  {id:"marina", g:"w", name:"Марина", age:26, role:"Доктор",
+  {id:"marina", g:"w", a:"y", name:"Марина", age:26, role:"Доктор",
    voice:"спокойно, мягко, с заботой", say:"Здравствуйте, я Марина. Запишу вас к врачу и спокойно всё объясню.",
    tags:["стоматология","клиники","косметология","ветеринария"]},
-  {id:"tatyana", g:"w", name:"Таня", age:28, role:"Хозяйка кафе",
+  {id:"tatyana", g:"w", a:"y", name:"Таня", age:28, role:"Хозяйка кафе",
    voice:"тепло, по-домашнему, с улыбкой", say:"Добрый день, я Таня. Расскажу, что сегодня свежего, и приму заказ.",
    tags:["кафе и пекарни","магазины","детские студии","кондитерские"]},
-  {id:"vanya", g:"m", name:"Ваня", age:24, role:"ИИ-ассистент для любого бизнеса",
+  {id:"vanya", g:"m", a:"y", name:"Ваня", age:24, role:"ИИ-ассистент для любого бизнеса",
    voice:"легко, приветливо, по-свойски", say:"Привет! Я Ваня, ваш ИИ-помощник. Отвечу клиентам, пока вы заняты.",
    tags:["эксперты","онлайн-школы","услуги","блогеры"]},
-  {id:"dasha", g:"w", name:"Даша", age:22, role:"ИИ-ассистентка для любого бизнеса",
+  {id:"dasha", g:"w", a:"y", name:"Даша", age:22, role:"ИИ-ассистентка для любого бизнеса",
    voice:"звонко, тепло, с улыбкой", say:"Привет! Я Даша. Веду ваши соцсети и отвечаю клиентам в чате.",
    tags:["эксперты","онлайн-школы","магазины","блогеры"]},
-  {id:"maks", g:"m", name:"Макс", age:25, role:"Фитнес-тренер",
+  {id:"maks", g:"m", a:"y", name:"Макс", age:25, role:"Фитнес-тренер",
    voice:"бодро, энергично, заряжает", say:"Привет! Я Макс. Запишу на тренировку и напомню, чтобы не пропустили.",
    tags:["фитнес-клубы","единоборства","детские секции","йога и танцы"]},
-  {id:"katya", g:"w", name:"Катя", age:24, role:"Администратор отеля",
+  {id:"katya", g:"w", a:"y", name:"Катя", age:24, role:"Администратор отеля",
    voice:"чётко, вежливо, приветливо", say:"Здравствуйте! Я Катя. Подберу номер и забронирую на ваши даты.",
    tags:["отели","турбазы","гостевые дома","турагентства"]},
-  {id:"georgiy", g:"m", n:1, name:"Георгий", age:28, role:"Ресторан грузинской кухни",
+  {id:"georgiy", g:"m", a:"y", n:1, name:"Георгий", age:28, role:"Ресторан грузинской кухни",
    voice:"с грузинским акцентом, тепло, с юмором", say:"Гамарджоба! Я Георгий. Забронирую вам столик и расскажу про хинкали.",
    tags:["грузинские рестораны","кавказская кухня","винные бары","доставка"]},
-  {id:"amir", g:"m", n:1, name:"Амир", age:26, role:"Барбер",
+  {id:"amir", g:"m", a:"y", n:1, name:"Амир", age:26, role:"Барбер",
    voice:"низко, спокойно, уверенно", say:"Здравствуйте! Я Амир. Запишу вас на стрижку в удобное время.",
    tags:["барбершопы","мужские салоны","тату-студии","автомойки"]},
-  {id:"sayana", g:"w", n:1, name:"Саяна", age:24, role:"Суши-бар",
+  {id:"sayana", g:"w", a:"y", n:1, name:"Саяна", age:24, role:"Суши-бар",
    voice:"мягко, с лёгким восточным акцентом", say:"Здравствуйте! Я Саяна. Приму заказ на роллы и скажу, когда привезут.",
-   tags:["суши-бары","азиатская кухня","доставка еды","спа и массаж"]}
+   tags:["суши-бары","азиатская кухня","доставка еды","спа и массаж"]},
+  {id:"sergey", g:"m", a:"m", name:"Сергей", age:38, role:"Юрист",
+   voice:"спокойно, твёрдо, по делу", say:"Добрый день, я Сергей. Запишу вас на консультацию юриста.",
+   tags:["юристы", "нотариусы", "банкротство", "арбитраж"]},
+  {id:"arman", g:"m", a:"m", n:1, name:"Арман", age:34, role:"Менеджер автосалона",
+   voice:"уверенно, дружелюбно", say:"Здравствуйте, я Арман. Подберу вам машину и запишу на тест-драйв.",
+   tags:["автосалоны", "авто с пробегом", "лизинг", "аренда авто"]},
+  {id:"dmitriy", g:"m", a:"m", name:"Дмитрий", age:44, role:"Риелтор",
+   voice:"солидно, располагающе", say:"Здравствуйте, я Дмитрий. Подберу квартиру и покажу её в удобное время.",
+   tags:["недвижимость", "новостройки", "аренда", "ипотечные брокеры"]},
+  {id:"nikolay", g:"m", a:"o", name:"Николай", age:56, role:"Мастер мебели",
+   voice:"басом, спокойно, с опытом", say:"Здравствуйте, я Николай. Сделаем мебель на заказ, расскажу, сколько стоит.",
+   tags:["мебель на заказ", "кухни", "двери и окна", "столярка"]},
+  {id:"igor", g:"m", a:"o", name:"Игорь", age:50, role:"Садовый центр",
+   voice:"тепло, неспешно, по-хозяйски", say:"Добрый день, я Игорь. Подскажу, какие саженцы выбрать, и привезём.",
+   tags:["садовые центры", "теплицы", "ландшафт", "фермерские продукты"]},
+  {id:"vera", g:"w", a:"m", name:"Вера", age:35, role:"Психолог",
+   voice:"мягко, спокойно, бережно", say:"Здравствуйте, я Вера. Запишу вас к психологу, всё конфиденциально.",
+   tags:["психологи", "коучи", "семейные центры", "нутрициологи"]},
+  {id:"karina", g:"w", a:"m", n:1, name:"Карина", age:32, role:"Кондитер",
+   voice:"тепло, ярко, с улыбкой", say:"Привет, я Карина! Приму заказ на торт к вашему празднику.",
+   tags:["кондитерские", "торты на заказ", "кейтеринг", "кофейни"]},
+  {id:"aliya", g:"w", a:"m", n:1, name:"Алия", age:30, role:"Онлайн-школа",
+   voice:"мягко, с лёгким татарским акцентом", say:"Здравствуйте, я Алия. Подберу курс английского и запишу на пробный урок.",
+   tags:["онлайн-школы", "репетиторы", "языковые курсы", "детские центры"]},
+  {id:"ayyna", g:"w", a:"y", n:1, name:"Айыына", age:23, role:"Фотограф",
+   voice:"звонко, легко, дружелюбно", say:"Привет! Я Айыына. Расскажу про фотосессию и забронирую дату.",
+   tags:["фотостудии", "видеосъёмка", "ивент-агентства", "свадьбы"]},
+  {id:"elena", g:"w", a:"m", name:"Елена", age:42, role:"Бухгалтер",
+   voice:"чётко, спокойно, надёжно", say:"Добрый день, я Елена. Отвечу про бухгалтерию и пришлю договор.",
+   tags:["бухгалтерия", "налоги", "кадровые агентства", "аутсорсинг"]},
+  {id:"galina", g:"w", a:"o", name:"Галина Ивановна", age:58, role:"Детский сад",
+   voice:"по-доброму, уверенно, по-бабушкински", say:"Здравствуйте, я Галина Ивановна. Расскажу про наш детский сад и запишу на экскурсию.",
+   tags:["частные детсады", "няни", "развивающие центры", "продлёнка"]}
 ];
+// порядок показа: первые 12 - пёстрый микс
+const ORDER = ["nikita","marina","georgiy","liza","dmitriy","karina","viktor","sayana","nikolay","vera","maks","aliya","oleg","katya","arman","elena","amir","ayyna","sergey","tatyana","igor","galina","vanya","dasha"];
+A.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 
 const svgPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
 const svgWave = '<svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg>';
@@ -348,9 +389,9 @@ let audio = null, playingBtn = null;
 function payHref(kind, id){ return PAY[kind] || (BOT + kind.replace(/_/g,"-") + "-" + id); }
 
 grid.innerHTML = A.map(a => `
-  <article class="card" data-g="${a.g}" ${a.n ? 'data-n="1"' : ""}>
+  <article class="card" data-g="${a.g}" data-a="${a.a}" ${a.n ? 'data-n="1"' : ""}>
     <div class="ph" data-open="${a.id}">
-      <img src="${a.id}.jpg?v=5" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
+      <img src="${a.id}.jpg?v=6" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
       <span class="ai">ИИ-аватар</span>
       <span class="play">${svgPlay}</span>
       <div class="ov"><div class="nm">${a.name}, ${yrs(a.age)}</div><div class="rl">${a.role}</div></div>
@@ -363,16 +404,30 @@ grid.innerHTML = A.map(a => `
     </div>
   </article>`).join("");
 
+const FIRST = 12, more = document.getElementById("more");
+let expanded = false, flt = "all";
+function applyFilter(){
+  let i = 0;
+  document.querySelectorAll(".card").forEach(k => {
+    const ok = flt === "all" || "g"+k.dataset.g === flt || k.dataset.a === flt || (flt === "n" && k.dataset.n);
+    const show = ok && (flt !== "all" || expanded || i < FIRST);
+    if (ok) i++;
+    k.style.display = show ? "" : "none";
+  });
+  more.style.display = (flt === "all" && !expanded) ? "" : "none";
+}
 document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
   document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
-  document.querySelectorAll(".card").forEach(k => k.style.display = (c.dataset.f === "all" || k.dataset.g === c.dataset.f || (c.dataset.f === "n" && k.dataset.n)) ? "" : "none");
+  flt = c.dataset.f; applyFilter();
 });
+more.onclick = () => { expanded = true; applyFilter(); };
+applyFilter();
 
 document.querySelectorAll("[data-voice]").forEach(b => b.onclick = e => {
   e.stopPropagation();
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); }
   if (playingBtn === b) { playingBtn = null; return; }
-  audio = new Audio(b.dataset.voice + ".mp3?v=5"); audio.play(); playingBtn = b; b.classList.add("playing");
+  audio = new Audio(b.dataset.voice + ".mp3?v=6"); audio.play(); playingBtn = b; b.classList.add("playing");
   audio.onended = () => { b.classList.remove("playing"); playingBtn = null; };
 });
 
@@ -380,7 +435,7 @@ const modal = document.getElementById("modal"), mv = document.getElementById("mv
 function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
-  mv.src = id + ".mp4?v=5"; mv.poster = id + ".jpg?v=5";
+  mv.src = id + ".mp4?v=6"; mv.poster = id + ".jpg?v=6";
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
     <h3>ИИ-аватар ${a.name}, ${yrs(a.age)}</h3>
