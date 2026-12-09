@@ -54,6 +54,12 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,34px);l
 .filters{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
 .chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font:600 14px var(--body)}
 .morewrap{text-align:center;margin-top:26px}
+.stylegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+@media(max-width:760px){.stylegrid{grid-template-columns:repeat(2,1fr)}}
+.stylegrid figure{margin:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.stylegrid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.stylegrid figcaption{padding:12px 14px;color:var(--muted);font-size:13px}
+.stylegrid figcaption b{display:block;color:#fff;font-family:var(--display);font-size:16px;margin-bottom:2px}
 .chip.on{background:#fff;color:#0D0B17;border-color:#fff}
 
 /* cards */
@@ -154,8 +160,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
     <a class="btn ghost" href="#price">Цены</a>
   </div>
   <div class="facts">
-    <div><b>24</b>готовых аватара</div>
-    <div><b>12 + 12</b>мужчины и женщины</div>
+    <div><b>28</b>готовых аватаров</div>
+    <div><b>24 + 4</b>живых и мультяшных</div>
     <div><b>20-58</b>лет, от молодых до опытных</div>
     <div><b>фото · видео · голос</b>в каждом</div>
   </div>
@@ -173,9 +179,23 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
       <button class="chip" data-f="m">30-45 лет</button>
       <button class="chip" data-f="o">46+</button>
       <button class="chip" data-f="n">Разные народы</button>
+      <button class="chip" data-f="c">Мультяшные</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="morewrap"><button class="btn ghost" id="more">Показать ещё 12 аватаров</button></div>
+    <div class="morewrap"><button class="btn ghost" id="more">Показать ещё 16 аватаров</button></div>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap">
+    <h2>Любой аватар - в любом стиле</h2>
+    <p class="sub">Живой как на фото, кинематографичный, герой 3D-мультика или игрушка. Для детского праздника, кафе или магазина игрушек мультяшный герой часто лучше живого. Лицо и характер сохраняем, голос подбираем под стиль.</p>
+    <div class="stylegrid">
+      <figure><img src="dasha.jpg?v=7" alt="Даша - живой стиль" loading="lazy"><figcaption><b>Живой</b>как фотография</figcaption></figure>
+      <figure><img src="dasha_kino.jpg?v=7" alt="Даша - кино стиль" loading="lazy"><figcaption><b>Кино</b>как кадр из рекламы</figcaption></figure>
+      <figure><img src="dasha_3d.jpg?v=7" alt="Даша - 3D-мульт" loading="lazy"><figcaption><b>3D-мульт</b>как герой мультфильма</figcaption></figure>
+      <figure><img src="dasha_toy.jpg?v=7" alt="Даша - игрушка" loading="lazy"><figcaption><b>Игрушка</b>как фигурка на полке</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -272,6 +292,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
     <h2 style="margin-top:40px">Вопросы</h2>
     <details><summary>Можно аватара не из каталога?</summary><p>Да. Создадим нового под ваш бизнес: 5 вариантов лица по вашей анкете и до двух кругов правок, голос - 3 пробы и до двух кругов правок.</p></details>
     <details><summary>Можно аватара другой национальности?</summary><p>Да. Грузин для грузинского ресторана, девушка азиатской внешности для суши-бара, дагестанец, армянин, татарин, бурят, якут, казах - любой народ под ваш бизнес и ваших клиентов. Голос - на чистом русском или с лёгким акцентом.</p></details>
+    <details><summary>Можно мультяшного аватара?</summary><p>Да. Герой 3D-мультика или игрушка - для детских праздников, развивающих центров, пиццерий, магазинов игрушек. В каталоге есть готовые: Тоша, Мила, Кеша и Соня. Любого живого аватара тоже можно перерисовать в мультяшном стиле, голос подберём сказочный.</p></details>
     <details><summary>Можно аватара с моим лицом?</summary><p>Да, цифровой двойник по вашим фото и записи голоса, с вашим письменным согласием. Напишите в бот - обсудим.</p></details>
     <details><summary>Нужны ли платные сервисы?</summary><p>Для голоса и говорящего видео нужны подписки на ИИ-сервисы. Первый месяц закладываем в пакет, дальше вы платите за них сами.</p></details>
     <details><summary>Что если я передумаю?</summary><p>Условия возврата прописаны в оферте на странице оплаты. Если сомневаетесь - сначала напишите в бот, ответим на вопросы до оплаты.</p></details>
@@ -374,10 +395,24 @@ const A = [
    tags:["бухгалтерия", "налоги", "кадровые агентства", "аутсорсинг"]},
   {id:"galina", g:"w", a:"o", name:"Галина Ивановна", age:58, role:"Детский сад",
    voice:"по-доброму, уверенно, по-бабушкински", say:"Здравствуйте, я Галина Ивановна. Расскажу про наш детский сад и запишу на экскурсию.",
-   tags:["частные детсады", "няни", "развивающие центры", "продлёнка"]}
+   tags:["частные детсады", "няни", "развивающие центры", "продлёнка"]},
+  {id:"tosha", g:"m", s:"3d", name:"Тоша", age:22, role:"Детские праздники",
+   voice:"мультяшный, весёлый, звонкий", say:"Привет-привет! Я Тоша. Устроим праздник, от которого все будут прыгать от радости!",
+   tags:["детские праздники","аниматоры","квесты","батутные центры"]},
+  {id:"mila", g:"w", s:"3d", name:"Мила", age:24, role:"Развивающий центр",
+   voice:"мультяшный, тёплый, заботливый", say:"Привет! Я Мила. Запишу вашего малыша на пробное занятие.",
+   tags:["детские центры","логопеды","кружки","детские сады"]},
+  {id:"kesha", g:"m", s:"toy", name:"Кеша", age:20, role:"Пиццерия",
+   voice:"игрушечный, высокий, смешной", say:"Йо! Я Кеша. Приму заказ на пиццу и скажу, когда привезут!",
+   tags:["пиццерии","доставка еды","фастфуд","кафе-мороженое"]},
+  {id:"sonya", g:"w", s:"toy", name:"Соня", age:20, role:"Магазин игрушек",
+   voice:"сказочный, нежный, волшебный", say:"Приветик! Я Соня. Помогу выбрать подарок, который точно понравится!",
+   tags:["магазины игрушек","подарки","цветы","кондитерские"]}
 ];
 // порядок показа: первые 12 - пёстрый микс
-const ORDER = ["nikita","marina","georgiy","liza","dmitriy","karina","viktor","sayana","nikolay","vera","maks","aliya","oleg","katya","arman","elena","amir","ayyna","sergey","tatyana","igor","galina","vanya","dasha"];
+const ORDER = ["nikita","marina","georgiy","liza","tosha","dmitriy","karina","viktor","sayana","kesha","nikolay","vera","maks","aliya","oleg","katya","mila","arman","elena","amir","ayyna","sergey","sonya","tatyana","igor","galina","vanya","dasha"];
+const STY = {"3d":"3D-мульт", toy:"игрушка"};
+const who = a => a.s ? `${a.name} · ${STY[a.s]}` : `${a.name}, ${yrs(a.age)}`;
 A.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 
 const svgPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
@@ -389,12 +424,12 @@ let audio = null, playingBtn = null;
 function payHref(kind, id){ return PAY[kind] || (BOT + kind.replace(/_/g,"-") + "-" + id); }
 
 grid.innerHTML = A.map(a => `
-  <article class="card" data-g="${a.g}" data-a="${a.a}" ${a.n ? 'data-n="1"' : ""}>
+  <article class="card" data-g="${a.g}" data-a="${a.a||""}" ${a.s ? 'data-s="'+a.s+'"' : ""} ${a.n ? 'data-n="1"' : ""}>
     <div class="ph" data-open="${a.id}">
-      <img src="${a.id}.jpg?v=6" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
+      <img src="${a.id}.jpg?v=7" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
       <span class="ai">ИИ-аватар</span>
       <span class="play">${svgPlay}</span>
-      <div class="ov"><div class="nm">${a.name}, ${yrs(a.age)}</div><div class="rl">${a.role}</div></div>
+      <div class="ov"><div class="nm">${who(a)}</div><div class="rl">${a.role}</div></div>
     </div>
     <div class="body">
       <button class="voice" data-voice="${a.id}"><span class="ic">${svgWave}</span><span>Послушать голос<small>${a.voice}</small></span></button>
@@ -409,7 +444,7 @@ let expanded = false, flt = "all";
 function applyFilter(){
   let i = 0;
   document.querySelectorAll(".card").forEach(k => {
-    const ok = flt === "all" || "g"+k.dataset.g === flt || k.dataset.a === flt || (flt === "n" && k.dataset.n);
+    const ok = flt === "all" || "g"+k.dataset.g === flt || k.dataset.a === flt || (flt === "n" && k.dataset.n) || (flt === "c" && k.dataset.s);
     const show = ok && (flt !== "all" || expanded || i < FIRST);
     if (ok) i++;
     k.style.display = show ? "" : "none";
@@ -427,7 +462,7 @@ document.querySelectorAll("[data-voice]").forEach(b => b.onclick = e => {
   e.stopPropagation();
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); }
   if (playingBtn === b) { playingBtn = null; return; }
-  audio = new Audio(b.dataset.voice + ".mp3?v=6"); audio.play(); playingBtn = b; b.classList.add("playing");
+  audio = new Audio(b.dataset.voice + ".mp3?v=7"); audio.play(); playingBtn = b; b.classList.add("playing");
   audio.onended = () => { b.classList.remove("playing"); playingBtn = null; };
 });
 
@@ -435,10 +470,10 @@ const modal = document.getElementById("modal"), mv = document.getElementById("mv
 function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
-  mv.src = id + ".mp4?v=6"; mv.poster = id + ".jpg?v=6";
+  mv.src = id + ".mp4?v=7"; mv.poster = id + ".jpg?v=7";
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
-    <h3>ИИ-аватар ${a.name}, ${yrs(a.age)}</h3>
+    <h3>ИИ-аватар ${who(a)}</h3>
     <div class="q">${a.role} · голос: ${a.voice}</div>
     <div class="say">«${a.say}»</div>
     <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
