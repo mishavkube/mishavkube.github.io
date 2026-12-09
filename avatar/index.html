@@ -272,7 +272,7 @@ body:not(.nopromo) .reg{display:none!important}
     <h2>Как это работает</h2>
     <ol class="steps">
       <li><b>Выбираете</b>Аватара из каталога или заказываете нового под ваш бизнес.</li>
-      <li><b>Анкета в боте</b>Ниша, имя, одежда, фон, характер речи. Без долгих созвонов.</li>
+      <li><b>Анкета в боте</b>Ниша, имя, одежда, фон, характер речи. Без созвонов.</li>
       <li><b>Подгоняем</b>Образы и голос. Нового аватара - из 5 вариантов лица и 3 проб голоса.</li>
       <li><b>Встраиваем</b>Аватар выходит в ваш Telegram-бот и соцсети и начинает работать.</li>
     </ol>
@@ -360,6 +360,29 @@ body:not(.nopromo) .reg{display:none!important}
     </div>
   </div>
 </section>
+
+<!-- ОТЗЫВЫ: блок скрыт, пока список пуст. Отзыв добавлять только с согласия клиента:
+     {name:"Имя", biz:"чем занимается, город", avatar:"id аватара или пусто", text:"текст отзыва", photo:"файл.jpg или пусто"} -->
+<section id="reviews" style="display:none">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <p class="sub">Публикуем с согласия клиентов.</p>
+    <div class="rev-grid" id="revgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px"></div>
+  </div>
+</section>
+<script>
+const REVIEWS = [];
+if (REVIEWS.length) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("revgrid").innerHTML = REVIEWS.map(r => `
+    <div class="box" style="display:flex;flex-direction:column;gap:10px">
+      ${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy" style="width:100%;border-radius:14px">` : ""}
+      <div>«${esc(r.text)}»</div>
+      <div class="sub"><b>${esc(r.name)}</b>${r.biz ? ", " + esc(r.biz) : ""}</div>
+    </div>`).join("");
+  document.getElementById("reviews").style.display = "";
+}
+</script>
 
 <footer>
   <div class="wrap">Аватар³ · команда «Миша в кубе». Все аватары созданы ИИ, совпадения с реальными людьми случайны.</div>
