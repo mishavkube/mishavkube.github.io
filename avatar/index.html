@@ -82,6 +82,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,34px);l
 .voice{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:#fff;font:500 14px var(--body);text-align:left;width:100%}
 .voice .ic{width:34px;height:34px;flex:none;border-radius:50%;background:var(--grad);display:grid;place-items:center}
 .voice .ic svg{width:14px;height:14px;fill:#fff}
+.voice.ya .ic{background:rgba(255,255,255,.14)}
 .voice.playing .ic{animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,46,136,.18)}}
 .voice span small{display:block;color:var(--muted);font-size:12.5px}
@@ -209,6 +210,7 @@ body:not(.nopromo) .reg{display:none!important}
     <h2>Каталог аватаров</h2>
     <p class="sub">У каждого своя внешность, характер и голос. Имя можно поменять: Карина станет Мариной, Катей или Леной. Одежду и настроение вы меняете сами.</p>
     <p class="sub"><b>Под каждым фото - кнопки «3D», «Игрушка», «Кино», «Живой».</b> Нажмите и посмотрите, каким аватар станет у вас.</p>
+    <p class="sub"><b>У каждого аватара два голоса.</b> Голос для соцсетей - в видео и постах. Голос для чат-бота - российский, им аватар отвечает вашим клиентам: данные клиентов остаются в России, по закону о персональных данных.</p>
     <div class="filters">
       <button class="chip on" data-f="all">Все</button>
       <button class="chip" data-f="gm">Мужчины</button>
@@ -519,7 +521,8 @@ grid.innerHTML = A.map(a => `
     </div>
     ${HAS.includes(a.id) && !a.s ? `<div class="sw" data-id="${a.id}">${SW.map(([k,t])=>`<button data-k="${k}"${k===dk(a)?' class="on"':""}>${t}</button>`).join("")}</div>` : ""}
     <div class="body">
-      <button class="voice" data-voice="${a.id}"><span class="ic">${svgWave}</span><span>Послушать голос<small>${a.voice}</small></span></button>
+      <button class="voice" data-voice="${a.id}"><span class="ic">${svgWave}</span><span>Голос для соцсетей<small>${a.voice}</small></span></button>
+      <button class="voice ya" data-voice="${a.id}_ya"><span class="ic">${svgWave}</span><span>Голос для чат-бота<small>российский сервис, отвечает вашим клиентам</small></span></button>
       <div class="for"><b>Идеально для:</b></div>
       <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
       <button class="btn main" data-open="${a.id}">Выбрать: ИИ-аватар ${a.name}</button>
