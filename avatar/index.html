@@ -445,7 +445,7 @@ const A = [
    voice:"мягко, спокойно, бережно", say:"Здравствуйте, я Вера, лицо практики психолога. В коротких видео бережно рассказываю, как проходят консультации и чем они помогают. Спокойно, без давления и с заботой о вас.",
    tags:["психологи", "коучи", "семейные центры", "нутрициологи"]},
   {id:"karina", g:"w", a:"m", n:1, name:"Карина", age:32, role:"Кондитер",
-   voice:"тепло, ярко, с улыбкой", say:"Привет, я Карина! Пеку торты на заказ. В роликах показываю начинки и новые дизайны, а именинникам записываю поздравления. Для свадьбы, детского дня рождения или просто без повода. Будет вкусно и красиво!",
+   voice:"тепло, ярко, с улыбкой", say:"Привет, я Карина! Готовлю торты на заказ. В роликах показываю начинки и новые дизайны, а именинникам записываю поздравления. Для свадьбы, детского дня рождения или просто без повода. Будет вкусно и красиво!",
    tags:["кондитерские", "торты на заказ", "кейтеринг", "кофейни"]},
   {id:"aliya", g:"w", a:"m", n:1, name:"Алия", age:30, role:"Онлайн-школа",
    voice:"мягко, с лёгким татарским акцентом", say:"Здравствуйте, я Алия, онлайн-школа английского. В коротких видео показываю полезные фразы, рассказываю про курсы и преподавателей и поздравляю учеников с успехами. Заговорите легко, из любой точки мира.",
@@ -553,7 +553,7 @@ document.querySelectorAll("[data-voice]").forEach(b => b.onclick = e => {
   e.stopPropagation();
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); }
   if (playingBtn === b) { playingBtn = null; return; }
-  audio = new Audio(b.dataset.voice + ".mp3?v=12"); audio.play(); playingBtn = b; b.classList.add("playing");
+  audio = new Audio(b.dataset.voice + ".mp3?v=13"); audio.play(); playingBtn = b; b.classList.add("playing");
   audio.onended = () => { b.classList.remove("playing"); playingBtn = null; };
 });
 
@@ -562,7 +562,7 @@ function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
   mv.src = id + "_talk.mp4?v=11"; mv.poster = id + ".jpg?v=10";
-  mv.onended = () => { mv.onended = null; mv.src = id + ".mp4?v=12"; mv.play().catch(()=>{}); };
+  mv.onended = () => { mv.onended = null; mv.src = id + ".mp4?v=13"; mv.play().catch(()=>{}); };
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
     <h3>ИИ-аватар ${who(a)}</h3>
