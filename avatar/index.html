@@ -7,7 +7,7 @@
 <meta name="description" content="Готовые ИИ-аватары для бизнеса: ведут соцсети, записывают видео своим голосом, поздравляют клиентов. Выберите своего.">
 <meta property="og:title" content="Аватар³ - ИИ-лицо вашего бизнеса">
 <meta property="og:description" content="34 готовых ИИ-аватара: живые, мультяшные и зверята. Из каталога - 100 000 ₽, свой - 150 000 ₽.">
-<meta property="og:image" content="nikita.jpg">
+<meta property="og:image" content="nikita_3d.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
@@ -54,8 +54,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,34px);l
 .filters{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
 .chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font:600 14px var(--body)}
 .morewrap{text-align:center;margin-top:26px}
-.stylegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
-@media(max-width:760px){.stylegrid{grid-template-columns:repeat(2,1fr)}}
+.stylegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:760px){.stylegrid{grid-template-columns:repeat(3,1fr);gap:8px}}
 .stylegrid figure{margin:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .stylegrid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .stylegrid figcaption{padding:12px 14px;color:var(--muted);font-size:13px}
@@ -159,7 +159,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 .flow b{color:#fff;display:block;margin-bottom:4px;font-size:16px}
 .punch{margin-top:26px;font-family:var(--display);font-size:clamp(22px,4vw,32px);line-height:1.2}
 .punch em{font-style:normal;color:var(--accent)}
-.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 12px 0}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px 12px 0}
 .sw button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:10px;padding:7px 2px;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}
 .sw button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .stybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;color:var(--muted);font-size:14px}
@@ -184,7 +184,7 @@ body:not(.nopromo) .reg{display:none!important}
   </div>
   <div class="facts">
     <div><b>34</b>готовых аватара</div>
-    <div><b>26 + 8</b>живых и мультяшных, есть зверята</div>
+    <div><b>26 + 8</b>героев в 3 стилях, есть зверята</div>
     <div><b>20-58</b>лет, от молодых до опытных</div>
     <div><b>фото · видео · голос</b>в каждом</div>
   </div>
@@ -209,7 +209,7 @@ body:not(.nopromo) .reg{display:none!important}
   <div class="wrap">
     <h2>Каталог аватаров</h2>
     <p class="sub">У каждого своя внешность, характер и голос. Имя можно поменять: Карина станет Мариной, Катей или Леной. Одежду и настроение вы меняете сами.</p>
-    <p class="sub"><b>Под каждым фото - кнопки «3D», «Игрушка», «Кино», «Живой».</b> Нажмите и посмотрите, каким аватар станет у вас.</p>
+    <p class="sub"><b>Под каждым фото - кнопки «3D», «Рисованный», «Игрушка».</b> Нажмите и посмотрите, каким аватар станет у вас.</p>
     <p class="sub"><b>У каждого аватара два голоса.</b> Голос для соцсетей - в видео и постах. Голос для чат-бота - российский, им аватар отвечает вашим клиентам: данные клиентов остаются в России, по закону о персональных данных.</p>
     <div class="filters">
       <button class="chip on" data-f="all">Все</button>
@@ -223,10 +223,9 @@ body:not(.nopromo) .reg{display:none!important}
       <button class="chip" data-f="gz">Зверята</button>
     </div>
     <div class="stybar"><span>Показать всех в стиле:</span>
-      <button class="chip" data-sty="3d">3D-мульт</button>
+      <button class="chip on" data-sty="3d">3D-мульт</button>
+      <button class="chip" data-sty="mid">Рисованный</button>
       <button class="chip" data-sty="toy">Игрушка</button>
-      <button class="chip" data-sty="kino">Кино</button>
-      <button class="chip" data-sty="">Живой</button>
     </div>
     <div class="grid" id="grid"></div>
     <div class="morewrap"><button class="btn ghost" id="more">Показать ещё 22 аватара</button></div>
@@ -236,12 +235,11 @@ body:not(.nopromo) .reg{display:none!important}
 <section id="styles">
   <div class="wrap">
     <h2>Любой аватар - в любом стиле</h2>
-    <p class="sub">Живой как на фото, кинематографичный, герой 3D-мультика или игрушка. Для детского праздника, кафе или магазина игрушек мультяшный герой часто лучше живого. Лицо и характер сохраняем, голос подбираем под стиль.</p>
+    <p class="sub">Герой 3D-мультика, рисованный персонаж или игрушка. Все аватары - вымышленные ИИ-персонажи, не фото реальных людей. Для детского праздника, кафе или магазина игрушек лучше всего заходит мультяшный герой. Лицо и характер сохраняем, голос подбираем под стиль.</p>
     <div class="stylegrid">
-      <figure><img src="dasha.jpg?v=10" alt="Даша - живой стиль" loading="lazy"><figcaption><b>Живой</b>как фотография</figcaption></figure>
-      <figure><img src="dasha_kino.jpg?v=10" alt="Даша - кино стиль" loading="lazy"><figcaption><b>Кино</b>как кадр из рекламы</figcaption></figure>
-      <figure><img src="dasha_3d.jpg?v=10" alt="Даша - 3D-мульт" loading="lazy"><figcaption><b>3D-мульт</b>как герой мультфильма</figcaption></figure>
-      <figure><img src="dasha_toy.jpg?v=10" alt="Даша - игрушка" loading="lazy"><figcaption><b>Игрушка</b>как фигурка на полке</figcaption></figure>
+      <figure><img src="dasha_3d.jpg?v=14" alt="Даша - 3D-мульт" loading="lazy"><figcaption><b>3D-мульт</b>как герой мультфильма</figcaption></figure>
+      <figure><img src="dasha_mid.jpg?v=14" alt="Даша - рисованный стиль" loading="lazy"><figcaption><b>Рисованный</b>как иллюстрация</figcaption></figure>
+      <figure><img src="dasha_toy.jpg?v=14" alt="Даша - игрушка" loading="lazy"><figcaption><b>Игрушка</b>как фигурка на полке</figcaption></figure>
     </div>
   </div>
 </section>
@@ -495,12 +493,9 @@ const ORDER = ["lera","nikita","musya","marina","kirill","georgiy","ponchik","li
 const STY = {"3d":"3D-мульт", toy:"игрушка"};
 // у кого уже нарисованы стили (остальным дорисуем)
 // стиль по умолчанию на карточке (вперемешку, чтобы люди жали кнопки)
-const DEF = {georgiy:"3d", marina:"3d", liza:"3d", karina:"3d", sayana:"3d", aliya:"3d", katya:"3d", elena:"3d", ayyna:"3d", tatyana:"3d", lera:"3d", vera:"3d",
-  kirill:"toy", viktor:"toy", igor:"toy", nikolay:"toy", vanya:"toy",
-  nikita:"kino", maks:"kino", amir:"kino", sergey:"kino", arman:"kino", oleg:"kino"};
-const dk = a => (HAS.includes(a.id) && !a.s && DEF[a.id]) || "";
+const dk = a => (HAS.includes(a.id) && !a.s) ? "3d" : "";
 const HAS = ["nikita","marina","georgiy","liza","dmitriy","karina","viktor","sayana","nikolay","vera","maks","aliya","dasha","lera","kirill","oleg","katya","arman","elena","amir","ayyna","sergey","tatyana","igor","galina","vanya"];
-const SW = [["3d","3D"],["toy","Игрушка"],["kino","Кино"],["","Живой"]];
+const SW = [["3d","3D"],["mid","Рисованный"],["toy","Игрушка"]];
 const who = a => a.s ? `${a.name} · ${STY[a.s]}` : `${a.name}, ${yrs(a.age)}`;
 A.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 
@@ -515,7 +510,7 @@ function payHref(kind, id){ return PAY[kind] || (BOT + kind.replace(/_/g,"-") + 
 grid.innerHTML = A.map(a => `
   <article class="card" data-g="${a.g}" data-a="${a.a||""}" ${a.s ? 'data-s="'+a.s+'"' : ""} ${a.n ? 'data-n="1"' : ""}>
     <div class="ph" data-open="${a.id}">
-      <img src="${a.id}${dk(a) ? "_"+dk(a) : ""}.jpg?v=10" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
+      <img src="${a.id}${dk(a) ? "_"+dk(a) : ""}.jpg?v=14" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
       <span class="ai">ИИ-аватар</span>
       <span class="play">${svgPlay}</span>
       <div class="ov"><div class="nm">${who(a)}</div><div class="rl">${a.role}</div></div>
@@ -561,7 +556,7 @@ const modal = document.getElementById("modal"), mv = document.getElementById("mv
 function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
-  mv.src = id + "_talk.mp4?v=11"; mv.poster = id + ".jpg?v=10";
+  mv.src = id + "_talk.mp4?v=11"; mv.poster = id + (HAS.includes(id) ? "_3d" : "") + ".jpg?v=14";
   mv.onended = () => { mv.onended = null; mv.src = id + ".mp4?v=13"; mv.play().catch(()=>{}); };
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
@@ -586,7 +581,7 @@ document.querySelectorAll("[data-pay]").forEach(b => { b.href = payHref(b.datase
 function setSty(card, k){
   const sw = card.querySelector(".sw"); if (!sw) return;
   const id = sw.dataset.id;
-  card.querySelector(".ph img").src = id + (k ? "_" + k : "") + ".jpg?v=10";
+  card.querySelector(".ph img").src = id + (k ? "_" + k : "") + ".jpg?v=14";
   sw.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
 }
 document.querySelectorAll(".sw button").forEach(b => b.onclick = e => { e.stopPropagation(); setSty(b.closest(".card"), b.dataset.k); });
