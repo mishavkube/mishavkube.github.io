@@ -553,7 +553,7 @@ document.querySelectorAll("[data-voice]").forEach(b => b.onclick = e => {
   e.stopPropagation();
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); }
   if (playingBtn === b) { playingBtn = null; return; }
-  audio = new Audio(b.dataset.voice + ".mp3?v=10"); audio.play(); playingBtn = b; b.classList.add("playing");
+  audio = new Audio(b.dataset.voice + ".mp3?v=12"); audio.play(); playingBtn = b; b.classList.add("playing");
   audio.onended = () => { b.classList.remove("playing"); playingBtn = null; };
 });
 
@@ -562,7 +562,7 @@ function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
   mv.src = id + "_talk.mp4?v=11"; mv.poster = id + ".jpg?v=10";
-  mv.onended = () => { mv.onended = null; mv.src = id + ".mp4?v=10"; mv.play().catch(()=>{}); };
+  mv.onended = () => { mv.onended = null; mv.src = id + ".mp4?v=12"; mv.play().catch(()=>{}); };
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
     <h3>ИИ-аватар ${who(a)}</h3>
