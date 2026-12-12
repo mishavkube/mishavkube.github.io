@@ -543,6 +543,8 @@ const STY = {"3d":"3D-мульт", toy:"игрушка"};
 // стиль по умолчанию на карточке (вперемешку, чтобы люди жали кнопки)
 const dk = a => (HAS.includes(a.id) && !a.s) ? "3d" : "";
 const HAS = ["nikita","marina","georgiy","liza","dmitriy","karina","viktor","sayana","nikolay","vera","maks","aliya","dasha","lera","kirill","oleg","katya","arman","elena","amir","ayyna","sergey","tatyana","igor","galina","vanya","gleb","kseniya","alina","polina","anna","nastya","yulia","vika","pavel","denis","timur","roman","egor","ilya","daniil","mark"];
+// у кого ещё нет видео (11.12, новые 16): в окне картинка + голос
+const NOVID = ["gleb","kseniya","alina","polina","anna","nastya","yulia","vika","pavel","denis","timur","roman","egor","ilya","daniil","mark"];
 const SW = [["3d","3D"],["mid","Рисованный"],["toy","Игрушка"]];
 const who = a => a.s ? `${a.name} · ${STY[a.s]}` : `${a.name}, ${yrs(a.age)}`;
 A.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
@@ -607,6 +609,7 @@ function openA(id){
   mv.src = id + "_talk.mp4?v=11"; mv.poster = id + (HAS.includes(id) ? "_3d" : "") + ".jpg?v=14";
   const toMain = () => { mv.onended = null; mv.onerror = () => { mv.onerror = null; mv.removeAttribute("src"); mv.load(); if (audio) audio.pause(); audio = new Audio(id + ".mp3?v=15"); audio.play().catch(()=>{}); }; mv.src = id + ".mp4?v=15"; mv.play().catch(()=>{}); };
   mv.onended = toMain; mv.onerror = toMain;
+  if (NOVID.includes(id)) { mv.onended = null; mv.onerror = null; mv.removeAttribute("src"); mv.load(); audio = new Audio(id + ".mp3?v=15"); audio.play().catch(()=>{}); }
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
     <h3>ИИ-аватар ${who(a)}</h3>
