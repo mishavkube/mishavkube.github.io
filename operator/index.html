@@ -68,6 +68,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .lessons li.exam::before{content:"✓"}
 
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.plans.one{grid-template-columns:minmax(0,440px);justify-content:center}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .plan.best{border:2px solid var(--accent);box-shadow:0 0 70px var(--glow);background:linear-gradient(180deg,#14402F 0%,var(--card) 45%)}
 .tag{position:absolute;top:-13px;left:22px;background:var(--grad);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
@@ -152,7 +153,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13.5px;text-align:center}
       <h1>ИИ не заберёт твою работу. <em>Ты будешь им управлять.</em></h1>
       <p class="lead">Обучение для <b>секретарей, администраторов и менеджеров входящих звонков</b>. Научишься ставить задачи ИИ-помощнику, проверять его работу и отчитываться начальнику. Станешь человеком, без которого помощник не работает.</p>
       <div class="cta-row">
-        <a class="btn main" href="#plans">Выбрать тариф<small>цена основателя - первым 30</small></a>
+        <a class="btn main" href="#plans">Оформить предзаказ</a>
         <span class="hint">Уроки по 10-20 минут, в своём темпе</span>
       </div>
     </div>
@@ -217,42 +218,19 @@ footer{margin-top:40px;color:var(--muted);font-size:13.5px;text-align:center}
   </section>
 
   <section class="sec" id="plans">
-    <h2>Тарифы</h2>
-    <p class="sub">Сейчас идёт предзаказ: цена основателя для первых 30 человек. Уроки откроются 15 января 2027: после праздников, когда все вернутся к работе.</p>
-    <div class="plans">
-      <div class="plan">
-        <div><p class="name">Оператор</p><p class="for">Для сотрудника, который учится сам</p></div>
-        <div class="price"><span class="sum">19 900 ₽<span class="old">24 900 ₽</span></span><span class="note">можно в рассрочку</span></div>
-        <ul class="list">
-          <li>7 уроков и экзамен</li>
-          <li>Практические задания с проверкой ИИ-помощником</li>
-          <li>Сертификат школы Оператор³</li>
-          <li>Текст для разговора с начальником</li>
-        </ul>
-        <a class="btn ghost" href="https://t.me/Komanda3_bot?start=operator__base" target="_blank" rel="noopener">Оформить предзаказ</a>
-      </div>
+    <h2>Стоимость</h2>
+    <p class="sub">Сейчас идёт предзаказ. Уроки откроются 15 января 2027: после праздников, когда все вернутся к работе.</p>
+    <div class="plans one">
       <div class="plan best">
-        <span class="tag">Выбирают чаще</span>
-        <div><p class="name">Оператор ПРО</p><p class="for">Для тех, кто хочет сразу применять в своей компании</p></div>
-        <div class="price"><span class="sum">39 900 ₽<span class="old">49 900 ₽</span></span><span class="note">можно в рассрочку</span><span class="save">экономия 10 000 ₽</span></div>
+        <div><p class="name">Оператор<sup>3</sup></p><p class="for">Обучение работе с ИИ-помощником</p></div>
+        <div class="price"><span class="sum">24 900 ₽</span><span class="note">можно в рассрочку</span></div>
         <ul class="list">
-          <li>Всё из тарифа «Оператор»</li>
-          <li>Разбор задач твоего бизнеса: что отдать помощнику первым</li>
-          <li>Готовые шаблоны задач под твою нишу</li>
-          <li>Место в базе операторов Оператор³</li>
+          <li>7 уроков</li>
+          <li>Практические задания</li>
+          <li>Проверка Алёшей или Алёнкой</li>
+          <li>Сертификат школы Оператор³</li>
         </ul>
-        <a class="btn main" href="https://t.me/Komanda3_bot?start=operator__pro" target="_blank" rel="noopener">Оформить предзаказ<small>напиши Алёше или Алёнке в Telegram</small></a>
-      </div>
-      <div class="plan">
-        <div><p class="name">Для команды</p><p class="for">Собственнику: обучить сотрудников</p></div>
-        <div class="price"><span class="sum">19 900 ₽</span><span class="note">за человека, от 3 сотрудников, оплата по счёту</span></div>
-        <ul class="list">
-          <li>Тариф «Оператор» для каждого</li>
-          <li>Отчёт руководителю: кто сдал экзамен и с какими ошибками</li>
-          <li>Счёт на ИП или ООО</li>
-          <li class="plus">Купившим Команду<sup>3</sup> - обучение одного сотрудника в подарок</li>
-        </ul>
-        <a class="btn ghost" href="https://t.me/Komanda3_bot?start=operator__team" target="_blank" rel="noopener">Обсудить с Алёшей или Алёнкой</a>
+        <a class="btn main" href="https://t.me/Komanda3_bot?start=operator__base" target="_blank" rel="noopener">Оформить предзаказ</a>
       </div>
     </div>
   </section>
@@ -262,7 +240,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13.5px;text-align:center}
       <div class="big">10 000 ₽</div>
       <div>
         <h2 style="font-size:clamp(20px,3vw,28px);margin:0">Приведи начальника - получи бонус</h2>
-        <p>После обучения у тебя появится личная ссылка на Команду<sup>3</sup>. Если твоя компания поставит помощника по этой ссылке, ты получишь 10 000 ₽. Можно взять вместо денег тариф ПРО.</p>
+        <p>После обучения у тебя появится личная ссылка на Команду<sup>3</sup>. Если твоя компания поставит помощника по этой ссылке, ты получишь 10 000 ₽.</p>
       </div>
     </div>
   </section>
@@ -279,12 +257,12 @@ footer{margin-top:40px;color:var(--muted);font-size:13.5px;text-align:center}
     </div>
   </section>
 
-  <a class="xlink x-tar" href="https://mishavkube.github.io/"><span><span class="xt">Ты собственник? Поставь ИИ-сотрудника на весь бизнес</span><span class="xs">Команда³ - и место в Оператор³ для сотрудника в подарок</span></span><span class="go">Тарифы →</span></a>
+  <a class="xlink x-tar" href="https://mishavkube.github.io/"><span><span class="xt">Ты собственник? Поставь ИИ-сотрудника на весь бизнес</span><span class="xs">Команда³ - и обучение 1 сотрудника в подарок</span></span><span class="go">Тарифы →</span></a>
 
   <section class="final">
     <h2>Стань тем, кто <em>управляет ИИ</em></h2>
-    <p>Мест по цене основателя - 30. Когда они закончатся, цена вернётся к обычной.</p>
-    <a class="btn main" href="#plans">Выбрать тариф</a>
+    <p>Обучение откроется 15 января 2027. Предзаказ - уже сейчас.</p>
+    <a class="btn main" href="#plans">Оформить предзаказ</a>
   </section>
 
   <footer>Миша в кубе · вопросы - Алёше или Алёнке в Telegram: <a href="https://t.me/Komanda3_bot?start=operator__sajt" target="_blank" rel="noopener">@Komanda3_bot</a></footer>
