@@ -162,6 +162,11 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px 12px 0}
 .sw button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:10px;padding:7px 2px;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}
 .sw button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.findbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px 0 8px}
+#find{flex:1;min-width:220px;max-width:460px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;padding:11px 18px;border-radius:999px;font:500 15px var(--body);outline:none}
+#find:focus{border-color:#fff}
+#found{color:var(--muted);font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
 .stybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;color:var(--muted);font-size:14px}
 .promo-bar{display:block;background:linear-gradient(90deg,#ff2e88,#ff8a3d);color:#fff;text-align:center;font-weight:700;padding:11px 16px;font-size:15px;text-decoration:none}
 .promo-bar small{display:block;font-weight:500;opacity:.92;font-size:13px}
@@ -183,8 +188,8 @@ body:not(.nopromo) .reg{display:none!important}
     <a class="btn ghost" href="#price">Цены</a>
   </div>
   <div class="facts">
-    <div><b>50</b>готовых аватаров</div>
-    <div><b>42 + 8</b>героев в 3 стилях, есть зверята</div>
+    <div><b>60</b>готовых аватаров</div>
+    <div><b>52 + 8</b>героев в 3 стилях, есть зверята</div>
     <div><b>20-58</b>лет, от молодых до опытных</div>
     <div><b>фото · видео · голос</b>в каждом</div>
   </div>
@@ -222,6 +227,18 @@ body:not(.nopromo) .reg{display:none!important}
       <button class="chip" data-f="c">Мультяшные</button>
       <button class="chip" data-f="gz">Зверята</button>
     </div>
+    <div class="filters sfbar">
+      <button class="chip on" data-sf="all">Все сферы</button>
+      <button class="chip" data-sf="beauty">Красота</button>
+      <button class="chip" data-sf="food">Еда и кафе</button>
+      <button class="chip" data-sf="health">Здоровье и спорт</button>
+      <button class="chip" data-sf="auto">Авто и стройка</button>
+      <button class="chip" data-sf="serv">Услуги и право</button>
+      <button class="chip" data-sf="kids">Дети и обучение</button>
+      <button class="chip" data-sf="creative">Креатив и блогеры</button>
+      <button class="chip" data-sf="any">Для любого бизнеса</button>
+    </div>
+    <div class="findbar"><input id="find" type="search" placeholder="Ваша профессия: маникюр, барбер, кафе..." autocomplete="off"><span id="found"></span></div>
     <div class="stybar"><span>Показать всех в стиле:</span>
       <button class="chip on" data-sty="mix">Микс</button>
       <button class="chip" data-sty="3d">3D-мульт</button>
@@ -585,6 +602,8 @@ const who = a => a.s ? `${a.name} · ${STY[a.s]}` : `${a.name}, ${yrs(a.age)}`;
 A.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 MIX = A.filter(a => HAS.includes(a.id) && !a.s).map(a => a.id); // микс по порядку на странице
 
+const SF = {beauty:"liza amir zlata eva nika nastya yulia", food:"tatyana georgiy sayana karina kesha timur", health:"marina maks vera gleb alina polina pavel egor mark musya", auto:"nikita viktor arman nikolay igor roman", serv:"oleg sergey dmitriy elena kseniya anna katya vika bublik", kids:"aliya galina tosha mila chika ponchik denis daniil sonya", creative:"mira arina taya lev artem makar yan ayyna ilya", any:"vanya dasha lera kirill"}; // 14.12: сферы для фильтра
+const sfOf = id => Object.keys(SF).find(k => SF[k].split(" ").includes(id)) || "any";
 const svgPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
 const svgWave = '<svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg>';
 const yrs = n => n + " " + ((n%10===1&&n%100!==11)?"год":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"года":"лет");
@@ -594,7 +613,7 @@ let audio = null, playingBtn = null;
 function payHref(kind, id){ return PAY[kind] || (BOT + kind.replace(/_/g,"-") + "-" + id); }
 
 grid.innerHTML = A.map(a => `
-  <article class="card" data-g="${a.g}" data-a="${a.a||""}" ${a.s ? 'data-s="'+a.s+'"' : ""} ${a.n ? 'data-n="1"' : ""}>
+  <article class="card" data-sf="${sfOf(a.id)}" data-q="${(a.name+" "+a.role+" "+a.tags.join(" ")).toLowerCase().replace(/ё/g,"е")}" data-g="${a.g}" data-a="${a.a||""}" ${a.s ? 'data-s="'+a.s+'"' : ""} ${a.n ? 'data-n="1"' : ""}>
     <div class="ph" data-open="${a.id}">
       <img src="${a.id}${dk(a) ? "_"+dk(a) : ""}.jpg?v=14" alt="ИИ-аватар ${a.name}, ${a.role.toLowerCase()}" loading="lazy">
       <span class="ai">ИИ-аватар</span>
@@ -612,21 +631,43 @@ grid.innerHTML = A.map(a => `
   </article>`).join("");
 
 const FIRST = 12, more = document.getElementById("more");
-let expanded = false, flt = "all";
+let expanded = false, flt = "all", sf = "all", q = "";
+const found = document.getElementById("found"), find = document.getElementById("find");
+const empty = document.createElement("div"); empty.className = "empty"; empty.textContent = "Никого не нашли. Попробуйте другое слово или «Для любого бизнеса» - такой аватар подойдёт всем."; grid.appendChild(empty);
 function applyFilter(){
   let i = 0;
+  const words = q.split(/\s+/).filter(Boolean).map(w => w.slice(0, Math.max(3, w.length - 2)));
+  const narrow = flt !== "all" || sf !== "all" || words.length;
   document.querySelectorAll(".card").forEach(k => {
-    const ok = flt === "all" || "g"+k.dataset.g === flt || k.dataset.a === flt || (flt === "n" && k.dataset.n) || (flt === "c" && k.dataset.s);
-    const show = ok && (flt !== "all" || expanded || i < FIRST);
+    const okF = (!fsel.g || "g"+k.dataset.g === fsel.g) && (!fsel.a || k.dataset.a === fsel.a) && (!fsel.x || (fsel.x === "n" ? k.dataset.n : k.dataset.s));
+    const okS = sf === "all" || k.dataset.sf === sf;
+    const okQ = words.every(w => k.dataset.q.includes(w));
+    const ok = okF && okS && okQ;
+    const show = ok && (narrow || expanded || i < FIRST);
     if (ok) i++;
     k.style.display = show ? "" : "none";
   });
-  more.style.display = (flt === "all" && !expanded) ? "" : "none";
+  more.style.display = (!narrow && !expanded) ? "" : "none";
+  found.textContent = narrow ? (i ? "Найдено: " + i : "") : "";
+  empty.style.display = narrow && !i ? "" : "none";
+}
+// 14.12: пол, возраст и прочее - независимые группы, сочетаются друг с другом и со сферой
+const FG = {gm:"g", gw:"g", gz:"g", y:"a", m:"a", o:"a", n:"x", c:"x"};
+let fsel = {g:"", a:"", x:""};
+function syncF(){
+  document.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x.dataset.f === "all" ? !fsel.g && !fsel.a && !fsel.x : fsel[FG[x.dataset.f]] === x.dataset.f));
 }
 document.querySelectorAll(".chip[data-f]").forEach(c => c.onclick = () => {
-  document.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x === c));
-  flt = c.dataset.f; applyFilter();
+  const f = c.dataset.f;
+  if (f === "all") fsel = {g:"", a:"", x:""}; else fsel[FG[f]] = fsel[FG[f]] === f ? "" : f;
+  if (fsel.g === "gz" || fsel.x === "c") { if (f === "gz" || f === "c") fsel.a = ""; else if (FG[f] === "a") { fsel.g = fsel.g === "gz" ? "" : fsel.g; fsel.x = fsel.x === "c" ? "" : fsel.x; } } // у зверят и мультяшных нет возраста
+  flt = (fsel.g || fsel.a || fsel.x) ? "some" : "all"; syncF(); applyFilter();
 });
+document.querySelectorAll(".chip[data-sf]").forEach(c => c.onclick = () => {
+  document.querySelectorAll(".chip[data-sf]").forEach(x => x.classList.toggle("on", x === c));
+  sf = c.dataset.sf; applyFilter();
+});
+find.oninput = () => { q = find.value.trim().toLowerCase().replace(/ё/g, "е"); applyFilter(); };
 more.onclick = () => { expanded = true; applyFilter(); };
 applyFilter();
 
