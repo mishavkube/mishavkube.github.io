@@ -175,6 +175,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 .promo-note{background:rgba(255,46,136,.08);border:1px solid rgba(255,46,136,.35);border-radius:16px;padding:16px 18px;margin-top:18px;font-size:15px}
 body.nopromo .promo{display:none!important}
 body:not(.nopromo) .reg{display:none!important}
+.hb{display:flex;gap:8px;margin:10px 0}.hb .btn{flex:1;margin:0}
 </style>
 </head>
 <body>
@@ -585,24 +586,25 @@ const A = [
    tags:["стоматологии", "медцентры", "ортодонты", "частные врачи"]},
 ];
 // порядок показа: первые 12 - пёстрый микс
-const ORDER = ["zlata","eva","mira","artem","lera","nika","nikita","yan","musya","arina","marina","makar","taya","lev","kirill","georgiy","ponchik","liza","tosha","dmitriy","karina","bublik","kseniya","viktor","gleb","sayana","alina","kesha","timur","chika","nastya","nikolay","pavel","vera","polina","maks","mark","aliya","yulia","oleg","denis","katya","anna","mila","daniil","arman","vika","elena","roman","amir","ilya","ayyna","egor","sergey","sonya","tatyana","igor","galina","vanya","dasha"];
+const ORDER = ["zlata","mira","artem","lera","nika","nikita","yan","musya","arina","marina","makar","taya","lev","kirill","georgiy","ponchik","liza","tosha","dmitriy","karina","bublik","kseniya","viktor","gleb","sayana","alina","kesha","timur","chika","nastya","nikolay","pavel","vera","polina","maks","mark","aliya","yulia","oleg","denis","katya","anna","mila","daniil","arman","vika","elena","roman","amir","ilya","ayyna","egor","sergey","sonya","tatyana","igor","galina","vanya","dasha"];
 const STY = {"3d":"3D-мульт", toy:"игрушка"};
 // у кого уже нарисованы стили (остальным дорисуем)
 // стиль по умолчанию на карточке (вперемешку, чтобы люди жали кнопки)
 const dk = a => (HAS.includes(a.id) && !a.s) ? mixK(a.id) : ""; // 13.12: микс 3D и рисованного
 const HAS = ["zlata","eva","mira","arina","taya","nika","lev","artem","makar","yan","nikita","marina","georgiy","liza","dmitriy","karina","viktor","sayana","nikolay","vera","maks","aliya","dasha","lera","kirill","oleg","katya","arman","elena","amir","ayyna","sergey","tatyana","igor","galina","vanya","gleb","kseniya","alina","polina","anna","nastya","yulia","vika","pavel","denis","timur","roman","egor","ilya","daniil","mark"];
 let MIX = [];
-const MID_FIRST = ["zlata","eva","mira","arina","taya","nika","lev","artem","makar","yan"]; // 14.12: новые красивые - сначала рисованный
+const MID_FIRST = ["zlata","mira","arina","taya","nika","lev","artem","makar","yan"]; // 14.12: новые красивые - сначала рисованный
 const mixK = id => MID_FIRST.includes(id) ? "mid" : (MIX.indexOf(id) % 2 ? "mid" : "3d");
 // у кого ещё нет видео (11.12, новые 16): в окне картинка + голос
 const LIVE_TALK = ["amir","arman","dasha","dmitriy","maks","nikita","oleg","sergey"]; // 13.12: говорящие видео с живым фото - не показываем
-const NOVID = [...LIVE_TALK, "zlata","eva","mira","arina","taya","nika","lev","artem","makar","yan","gleb","kseniya","alina","polina","anna","nastya","yulia","vika","pavel","denis","timur","roman","egor","ilya","daniil","mark"];
+const NOVID = [...LIVE_TALK, "eva", "gleb", "kseniya", "alina", "polina", "anna", "nastya", "yulia", "vika", "pavel", "denis", "timur", "roman", "egor", "ilya", "daniil", "mark"];
 const SW = [["3d","3D"],["mid","Рисованный"],["toy","Игрушка"]];
 const who = a => a.s ? `${a.name} · ${STY[a.s]}` : `${a.name}, ${yrs(a.age)}`;
+{const i=A.findIndex(a=>a.id==="eva"); if(i>=0) A.splice(i,1);} // 14.12: Ева - только лицо Клуба в кубе, из каталога убрана
 A.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 MIX = A.filter(a => HAS.includes(a.id) && !a.s).map(a => a.id); // микс по порядку на странице
 
-const SF = {beauty:"liza amir zlata eva nika nastya yulia", food:"tatyana georgiy sayana karina kesha timur", health:"marina maks vera gleb alina polina pavel egor mark musya", auto:"nikita viktor arman nikolay igor roman", serv:"oleg sergey dmitriy elena kseniya anna katya vika bublik", kids:"aliya galina tosha mila chika ponchik denis daniil sonya", creative:"mira arina taya lev artem makar yan ayyna ilya", any:"vanya dasha lera kirill"}; // 14.12: сферы для фильтра
+const SF = {beauty:"liza amir zlata nika nastya yulia", food:"tatyana georgiy sayana karina kesha timur", health:"marina maks vera gleb alina polina pavel egor mark musya", auto:"nikita viktor arman nikolay igor roman", serv:"oleg sergey dmitriy elena kseniya anna katya vika bublik", kids:"aliya galina tosha mila chika ponchik denis daniil sonya", creative:"mira arina taya lev artem makar yan ayyna ilya", any:"vanya dasha lera kirill"}; // 14.12: сферы для фильтра
 const sfOf = id => Object.keys(SF).find(k => SF[k].split(" ").includes(id)) || "any";
 const svgPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
 const svgWave = '<svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg>';
@@ -683,15 +685,15 @@ const modal = document.getElementById("modal"), mv = document.getElementById("mv
 function openA(id){
   const a = A.find(x => x.id === id);
   if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; }
-  mv.src = id + "_talk.mp4?v=11"; mv.poster = id + (HAS.includes(id) ? "_" + mixK(id) : "") + ".jpg?v=14";
-  // 13.12: только новое говорящее видео; старое с живым фото не включаем. Нет видео - голос под картинкой 3D
-  const toMain = e => { mv.onended = null; mv.onerror = null; if (e && e.type === "error") { mv.removeAttribute("src"); mv.load(); if (audio) audio.pause(); audio = new Audio(id + ".mp3?v=16"); audio.play().catch(()=>{}); } };
-  mv.onended = toMain; mv.onerror = toMain;
-  if (NOVID.includes(id)) { mv.onended = null; mv.onerror = null; mv.removeAttribute("src"); mv.load(); audio = new Audio(id + ".mp3?v=16"); audio.play().catch(()=>{}); }
+  // 15.12 Миша: сначала картинка; «Привет» = 5 с видео и всё; полное приветствие - отдельной кнопкой голосом
+  const vid = !NOVID.includes(id);
+  mv.pause(); mv.removeAttribute("src"); mv.load(); mv.onended = null; mv.onerror = null;
+  mv.poster = id + (HAS.includes(id) ? "_" + mixK(id) : "") + ".jpg?v=14"; mv.controls = false;
   mi.innerHTML = `
     <span class="tag">ИИ-аватар</span>
     <h3>ИИ-аватар ${who(a)}</h3>
     <div class="q">${a.role} · голос: ${a.voice}</div>
+    <div class="hb">${vid ? `<button class="btn ghost" id="hi">▶ Привет<small>5 секунд</small></button>` : ""}<button class="btn ghost" id="full">🔊 Полное приветствие<small>голосом</small></button></div>
     <div class="say">«${a.say}»</div>
     <div class="tags">${a.tags.map(t=>`<i>${t}</i>`).join("")}</div>
     <div class="q"><b>Имя можно поменять</b> при установке, бесплатно. Одежду и настроение вы меняете сами. Аватар ведёт соцсети, записывает видео и поздравляет ваших клиентов.</div>
@@ -699,7 +701,11 @@ function openA(id){
     <a class="btn ghost" href="${payHref("avatar_svoy", id)}" target="_blank" rel="noopener">С изменениями или свой<small>150 000 ₽</small></a>
     <a class="q" href="${BOT}avatar-${id}" target="_blank" rel="noopener" style="text-align:center">Есть вопрос? Напишите в Telegram</a>`;
   modal.classList.add("on"); document.body.style.overflow = "hidden";
-  mv.play().catch(()=>{});
+  const stopAll = () => { mv.pause(); if (audio) { audio.pause(); audio = null; } };
+  const hi = document.getElementById("hi");
+  if (hi) hi.onclick = () => { stopAll(); mv.src = id + "_talk.mp4?v=12"; mv.currentTime = 0; mv.play().catch(()=>{});
+    mv.onended = () => { mv.removeAttribute("src"); mv.load(); }; }; // после 5 с снова картинка, без продолжения
+  document.getElementById("full").onclick = () => { stopAll(); mv.removeAttribute("src"); mv.load(); audio = new Audio(id + ".mp3?v=16"); audio.play().catch(()=>{}); };
 }
 function closeM(){ modal.classList.remove("on"); mv.pause(); if (audio) { audio.pause(); playingBtn && playingBtn.classList.remove("playing"); playingBtn = null; } document.body.style.overflow = ""; }
 document.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openA(el.dataset.open));
