@@ -1,0 +1,21 @@
+# Сайт mishavkube.github.io. Открыт для поиска и нейросетей: Яндекс (Алиса AI, Нейро) берёт ответы из обычного индекса.
+User-agent: *
+Allow: /
+Disallow: /voronka.html
+
+User-agent: Yandex
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://mishavkube.github.io/sitemap.xml

@@ -3,6 +3,38 @@
 <head>
 <meta charset="utf-8">
 <title>Команда³ · варианты</title>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Можно позвонить?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Телефона и личных созвонов нет, поддержка только ИИ: Алёша и Алёнка в боте и твой собственный Claude. Не подходит такой формат - не покупай."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Что если ИИ-помощник в боте меня не понял?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нажми «Меня не поняли» - он разберёт ошибку и ответит заново. Нужен человек - кнопка «Передать лично»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Где обсудить нюансы с другими?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "В Клубе в кубе: там участники делятся опытом и получают новые скиллы."
+   }
+  }
+ ]
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,7 +139,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
 .sitenav a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#EEF2F7;text-decoration:none;font:600 14px/1 "Onest","Helvetica Neue",Arial,sans-serif;background:rgba(255,255,255,.03);transition:background .15s}
 .sitenav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .sitenav a:hover{background:rgba(255,255,255,.09)}
-.sitenav .n-tar{--c:#B0BECE;--ink:#0B1422}.sitenav .n-ava{--c:#C0475C;--ink:#FFFFFF}.sitenav .n-op{--c:#3E9A74;--ink:#FFFFFF}
+.sitenav .n-tar{--c:#B0BECE;--ink:#0B1422}.sitenav .n-ava{--c:#C0475C;--ink:#FFFFFF}.sitenav .n-op{--c:#3E9A74;--ink:#FFFFFF}.sitenav .n-ru{--c:#E0705A;--ink:#FFFFFF}
 .sitenav a.on{background:var(--c);border-color:var(--c);color:var(--ink)}
 .sitenav a.on::before{background:currentColor}
 .xlink{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:20px;text-decoration:none;color:#F2EEE4;background:var(--xbg);border:1px solid var(--xc);margin-top:28px;transition:transform .15s}
@@ -115,7 +147,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
 .xlink .xt{display:block;font:700 18px/1.25 "Unbounded","Helvetica Neue",Arial,sans-serif;margin-bottom:4px;color:#F7F3EA}
 .xlink .xs{color:rgba(242,238,228,.78);font-size:15px;font-family:"Onest","Helvetica Neue",Arial,sans-serif}
 .xlink .go{flex:none;font:700 15px/1 "Onest","Helvetica Neue",Arial,sans-serif;color:var(--xc);white-space:nowrap}
-.x-tar{--xbg:#14233A;--xc:#B0BECE}.x-ava{--xbg:#3D0F1B;--xc:#D6AA78}.x-op{--xbg:#123A2D;--xc:#C9A25C}
+.x-tar{--xbg:#14233A;--xc:#B0BECE}.x-ava{--xbg:#3D0F1B;--xc:#D6AA78}.x-op{--xbg:#123A2D;--xc:#C9A25C}.x-ru{--xbg:#3A1712;--xc:#F0A08E}
 @media (max-width:560px){.sitenav{margin-left:0;width:100%}.sitenav a{flex:1;justify-content:center;padding:10px 6px;font-size:13px}.xlink{flex-direction:column;align-items:flex-start}}
 
 /* счётчик и Премиум³ (13.12) */
@@ -155,7 +187,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
   <header class="top">
     <div class="logo"><span>Миша<sup>3</sup></span></div>
     <div class="who">Миша в кубе<small>Внедряю ИИ в малый бизнес</small></div>
-    <nav class="sitenav" aria-label="Разделы"><a class="n-tar on" href="https://mishavkube.github.io/" aria-current="page">Тарифы</a><a class="n-ava" href="https://mishavkube.github.io/avatar/">Аватары</a><a class="n-op" href="https://mishavkube.github.io/operator/">Обучение</a></nav>
+    <nav class="sitenav" aria-label="Разделы"><a class="n-tar on" href="https://mishavkube.github.io/" aria-current="page">Тарифы</a><a class="n-ru" href="https://mishavkube.github.io/rossiya/">Всё в России</a><a class="n-ava" href="https://mishavkube.github.io/avatar/">Аватары</a><a class="n-op" href="https://mishavkube.github.io/operator/">Обучение</a></nav>
   </header>
 
   <section class="hero">
@@ -207,11 +239,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
       <li><b>Команда³ + Медиа³</b><span class="sub">Все скиллы для бизнеса и для роликов</span></li>
       <li><b>Свой аватар</b><span class="sub">Новый персонаж под твой бизнес: внешность, возраст и голос по анкете</span></li>
       <li><b>Zoom с Мишей лично, 30 минут</b><span class="sub">Один раз, в первые 30 дней после установки. Вопросы присылаешь заранее, запись остаётся у тебя</span></li>
-      <li><b>Премиум-линия на 60 дней</b><span class="sub">В боте по слову «премиум»: команда отвечает в течение рабочего дня. Вопрос к Мише - тоже сюда</span></li>
-      <li><b>Обучение 3 сотрудников в подарок</b><span class="sub">Курс Оператор³: научим работать с ИИ-сотрудником. Старт уроков - 15 января 2027</span></li>
+      <li><b>Премиум-линия у Евы</b><span class="sub">ИИ-помощница премиум-уровня в боте. Нужен Миша - у Евы кнопка «Лично Миша»: твой вопрос уходит ему первым</span></li>
+      <li><b>Школа Оператор ИИ³: тариф «Год + скиллы» в подарок</b><span class="sub">Уроки по работе с ИИ для тебя и команды, доступ 12 месяцев, новые уроки и файлы-скиллы к ним. Старт школы - 1 февраля 2027</span></li>
       <li><b>ТО на год</b><span class="sub">ТО-0 и ещё 3 обновления раз в квартал: новые скиллы и подгонка под бизнес</span></li>
       <li><b>Вне очереди</b><span class="sub">Твою сборку делаем первой в день</span></li>
-      <li><b>Установка, как у всех</b><span class="sub">Сам по навигатору, обычно за вечер. Застрял - премиум-линия</span></li>
+      <li><b>Установка, как у всех</b><span class="sub">Сам по навигатору, обычно за вечер. Застрял - Ева</span></li>
     </ul>
   </section>
 
@@ -239,10 +271,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
           <li><b>Разведка и наблюдатель</b><span class="sub">Цены поставщиков и конкуренты со ссылками; сам пишет тебе первым, когда что-то изменилось</span></li>
           <li><b>Канал в Telegram или Максе</b><span class="sub">Посты твоим голосом, контент-план, закреп</span></li>
           <li><b>Бот в Telegram</b><span class="sub">Кидаешь голосовое с телефона - сотрудник разбирает его на задачи и идеи</span></li>
+          <li><b>Скилл «лендинг»</b><span class="sub">Свой сайт под бизнес: кнопка «Записаться» ведёт в твою запись или в бота, видно, кто пришёл с сайта</span></li>
           <li><b>Смыслы в голосовой анкете</b><span class="sub">Алёша или Алёнка (кого выберешь) задаёт 5 вопросов голосом: твоя большая цель и то, что цепляет твоих клиентов, кладём в память сотрудника</span></li>
-          <li><b>Установка на твоём компьютере</b><span class="sub">Ставишь сам по файлу-навигатору и видео, обычно за вечер. Работает на Claude, версия для ChatGPT - скоро. Подписку и VPN оформляешь сам по пошаговой инструкции. Данные остаются у тебя</span></li>
+          <li><b>Установка на твоём компьютере</b><span class="sub">Ставишь сам по файлу-навигатору и видео, обычно за вечер. Работает на Claude, версия для ChatGPT - скоро. Подписку оформляешь сам по пошаговой инструкции. Данные остаются у тебя</span></li>
           <li><b>ТО-0 через 14 дней: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</b><span class="sub">Техническое обновление: проверяем и дорабатываем по первым неделям</span></li>
-          <li><b>Обучение 1 сотрудника в подарок</b><span class="sub">Курс Оператор³: научим работать с ИИ-сотрудником. Старт уроков - 15 января 2027</span></li>
+          <li><b>Школа Оператор ИИ³: тариф «Старт» в подарок</b><span class="sub">Уроки по работе с ИИ для тебя или сотрудника, доступ 60 дней. Старт школы - 1 февраля 2027</span></li>
         </ul>
       </div>
       <a class="btn main" href="https://link.payform.ru/?paymentLinkId=667d79c1-8d59-41e1-8adc-7582cc005361" data-pay="komanda">Оплатить Команду³<small>100 000 ₽ или рассрочка</small></a>
@@ -263,7 +296,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
       <div>
         <h3>Что входит</h3>
         <ul class="list">
-          <li><b>12 скиллов для контента - твой сотрудник знает бизнес и канал</b><span class="sub">От идеи ролика до ответа на комментарии</span></li>
+          <li><b>15 скиллов для контента - твой сотрудник знает бизнес и канал</b><span class="sub">От идеи ролика до ответа на комментарии</span></li>
           <li><b>Темы, которые уже собрали просмотры</b><span class="sub">Ролики-выбросы у блогеров твоей ниши в России и по всему миру, переложенные на твой опыт</span></li>
           <li><b>Название, обложка, описание</b><span class="sub">10 вариантов названия, промпт обложки для ChatGPT, таймкоды</span></li>
           <li><b>Сценарий под суфлёр твоим голосом</b><span class="sub">Учится на твоих записях</span></li>
@@ -275,9 +308,10 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
           <li><b>Свет, звук, камера под бюджет</b><span class="sub">Три комплекта и как их поставить</span></li>
           <li><b>Бот-копилка идей</b><span class="sub">Идея пришла в дороге: голосовое боту, через минуту она в плане</span></li>
           <li><b>Анкета про смыслы и установка</b><span class="sub">Так же, как в Команде³. ТО-0: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</span></li>
+          <li><b>Школа Оператор ИИ³: тариф «Старт» в подарок</b><span class="sub">Уроки по работе с ИИ для тебя или сотрудника, доступ 60 дней. Старт школы - 1 февраля 2027</span></li>
         </ul>
         <details>
-          <summary>Все 12 скиллов</summary>
+          <summary>Все 15 скиллов</summary>
           <div class="roles">
             <div><b>Режиссёр</b> - план на месяц и съёмочный день</div>
             <div><b>YouTube</b> - темы, названия, обложки, описание</div>
@@ -291,6 +325,9 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
             <div><b>Аналитик</b> - разбор статистики</div>
             <div><b>Комментатор</b> - ответы зрителям</div>
             <div><b>Оборудование</b> - свет, звук, камера</div>
+            <div><b>Telegram</b> - посты, закреп, рубрики канала</div>
+            <div><b>Наблюдатель</b> - сам пишет первым: выбросы у блогеров, всплеск комментариев</div>
+            <div><b>Лендинг</b> - свой сайт: кнопка ведёт в запись или в бота</div>
           </div>
         </details>
       </div>
@@ -314,12 +351,12 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
         <h3>Что входит</h3>
         <ul class="list">
           <li><b>Всё из Команды³</b><span class="sub">Скиллы для бизнеса, память о бизнесе, канал в мессенджере, бот</span></li>
-          <li><b>Всё из Медиа³</b><span class="sub">12 скиллов для роликов и соцсетей, инструменты для видео</span></li>
+          <li><b>Всё из Медиа³</b><span class="sub">15 скиллов для роликов и соцсетей, инструменты для видео</span></li>
           <li><b>Один сотрудник, одна папка, один бот</b><span class="sub">Голосовое уходит в нужное место само: задача - в дела бизнеса, идея ролика - в контент-план</span></li>
           <li><b>Медиа³ знает твой бизнес</b><span class="sub">Ролики строятся на твоих настоящих объектах, клиентах и вопросах из заявок</span></li>
           <li><b>Одна анкета про смыслы на оба комплекта</b><span class="sub">Смыслы одни и те же и в работе, и в роликах</span></li>
           <li><b>Одна установка на всё сразу</b><span class="sub">ТО-0 через 14 дней: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</span></li>
-          <li><b>Обучение 1 сотрудника в подарок</b><span class="sub">Курс Оператор³: научим работать с ИИ-сотрудником. Старт уроков - 15 января 2027</span></li>
+          <li><b>Школа Оператор ИИ³: тариф «Год» в подарок</b><span class="sub">Уроки по работе с ИИ для тебя и сотрудников, доступ 12 месяцев и новые уроки. Старт школы - 1 февраля 2027</span></li>
         </ul>
       </div>
             <a class="btn main" href="https://link.payform.ru/?paymentLinkId=17d0519e-d79e-4fb3-b28d-df8a4dd1adc5" data-pay="vmeste">Оплатить Вместе³<small>150 000 ₽ или рассрочка</small></a>
@@ -343,7 +380,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
         <ul class="list">
           <li><b>Всё из Вместе³</b><span class="sub">Скиллы для бизнеса и для роликов, один сотрудник, одна папка, один бот</span></li>
           <li><b>Аватар³ из каталога</b><span class="sub">После оплаты выбираешь лицо и голос в <a href="https://mishavkube.github.io/avatar/" style="color:inherit">каталоге</a>: ролики и поздравления клиентам без тебя в кадре</span></li>
-          <li><b>Обучение 2 сотрудников в подарок</b><span class="sub">Курс Оператор³: научим работать с ИИ-сотрудником. Старт уроков - 15 января 2027</span></li>
+          <li><b>Школа Оператор ИИ³: тариф «Год» в подарок</b><span class="sub">Уроки по работе с ИИ для тебя и сотрудников, доступ 12 месяцев и новые уроки. Старт школы - 1 февраля 2027</span></li>
           <li><b>Одна анкета и одна установка</b><span class="sub">ТО-0 через 14 дней: <s>20 000 ₽</s> 0 ₽, если оплачиваешь сегодня</span></li>
         </ul>
       </div>
@@ -352,6 +389,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
     </article>
   </section>
 
+
+  <a class="xlink x-ru" href="https://mishavkube.github.io/rossiya/"><span><span class="xt">Хочешь сам на российских сервисах? Учим в школе Оператор ИИ³</span><span class="xs">Что можно собрать на Алисе AI, в облаке Яндекса и в Max, что у нас работает и где ломается. Готовым продуктом не продаём - как сделать по шагам, показываем в школе</span></span><span class="go">Всё в России →</span></a>
 
   <section class="terms" aria-label="Аватар³" style="grid-template-columns:1fr">
     <div class="term gift">
@@ -362,7 +401,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
     </div>
   </section>
 
-  <a class="xlink x-op" href="https://mishavkube.github.io/operator/"><span><span class="xt">Хочешь научить сотрудника работать с ИИ?</span><span class="xs">Оператор³ - 24 900 ₽: секретарь или админ становится оператором ИИ-сотрудника. Старт - 15 января 2027</span></span><span class="go">Обучение →</span></a>
+  <a class="xlink x-op" href="https://mishavkube.github.io/operator/"><span><span class="xt">Школа Оператор ИИ³: учись сам и учи сотрудников</span><span class="xs">Старт 24 900 ₽, Год 44 900 ₽, Год + скиллы 69 900 ₽. Блоки: оператор помощника, Всё в России, Claude, Медиа в кубе, ИИ-кино. Старт школы - 1 февраля 2027</span></span><span class="go">Обучение →</span></a>
 
   <section class="terms" aria-label="Условия для всех вариантов">
     <div class="term gift">
@@ -382,6 +421,21 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
     </div>
   </section>
 
+  <section class="terms" id="support" aria-label="Поддержка только ИИ" style="grid-template-columns:1fr">
+    <div class="term gift">
+      <div class="small-eyebrow">Важно до оплаты</div>
+      <div class="k">Поддержка только ИИ</div>
+      <p>Во всех пакетах и в школе на вопросы отвечают <b>Алёша и Алёнка</b> - ИИ-помощники в боте, и твой собственный Claude. В боте две кнопки: <b>«Меня не поняли»</b> и <b>«Передать лично»</b>. В Премиум³ - премиум-линия у Евы и приоритетная передача лично Мише. Нюансы участники обсуждают между собой в Клубе в кубе. Телефона нет. <b>Не подходит такой формат - значит, продукт тебе не подходит, не покупай.</b></p>
+    </div>
+  </section>
+
+  <section class="path" aria-label="Вопросы">
+    <h2>Вопросы</h2>
+      <details><summary>Можно позвонить?</summary><p>Нет. Телефона и личных созвонов нет, поддержка только ИИ: Алёша и Алёнка в боте и твой собственный Claude. Не подходит такой формат - не покупай.</p></details>
+      <details><summary>Что если ИИ-помощник в боте меня не понял?</summary><p>Нажми «Меня не поняли» - он разберёт ошибку и ответит заново. Нужен человек - кнопка «Передать лично».</p></details>
+      <details><summary>Где обсудить нюансы с другими?</summary><p>В Клубе в кубе: там участники делятся опытом и получают новые скиллы.</p></details>
+  </section>
+
   <section class="path">
     <h2>Что будет после оплаты</h2>
     <ol class="steps">
@@ -394,15 +448,15 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);l
   </section>
 
   <footer class="foot">
-    <p><b>Кому не подходит:</b> нет компьютера; нужна техподдержка «куда нажать» каждый день; ждёшь, что ИИ всё сделает сам. Я настраиваю ИИ-сотрудника под бизнес, ставить задачи придётся тебе.</p>
-    <p>Остались вопросы - напиши Алёше или Алёнке: <a href="https://t.me/Komanda3_bot?start=komanda__sajt" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@Komanda3_bot</a>, ответит круглосуточно.</p>
+    <p><b>Кому не подходит:</b> нет компьютера; нужен человек на телефоне - у нас поддержка только ИИ; ждёшь, что ИИ всё сделает сам. Я настраиваю ИИ-сотрудника под бизнес, ставить задачи придётся тебе. Хочешь собрать сам на российских сервисах - это <a href="https://mishavkube.github.io/operator/" style="color:inherit;text-decoration:underline">школа Оператор ИИ³</a>.</p>
+    <p>Остались вопросы - напиши Алёше или Алёнке (ИИ): <a href="https://t.me/Komanda3_bot?start=komanda__sajt" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@Komanda3_bot</a>, ответит круглосуточно.</p>
     <div class="sign">Миша в кубе</div>
     <div class="legal">Оплата картами VISA, MasterCard, МИР, через СБП и в рассрочку через систему Продамус.Платежи. Данные карты передаются по защищённому соединению (SSL).<br>Документы: <a href="https://t.me/mishavkube_docs/9" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Публичная оферта</a> · <a href="https://t.me/mishavkube_docs/10" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Услуги и тарифы</a> · <a href="https://t.me/mishavkube_docs/11" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Лицензионный договор</a> · <a href="https://t.me/mishavkube_docs" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">все документы</a></div>
   </footer>
 </div>
 
 <script>
-/* продажи по стартовой цене: после каждой оплаты +1 (общий счётчик всех пакетов, кроме Оператор³) */
+/* продажи по стартовой цене: после каждой оплаты +1 (общий счётчик всех пакетов, кроме Оператор ИИ³) */
 var SOLD=1;
 var L=document.getElementById("left");if(L)L.textContent=Math.max(0,10-SOLD);
 document.querySelectorAll('[data-pay]').forEach(function(a){
