@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Всё в России · ИИ-помощник на российских сервисах: что работает и где ломается</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Что можно собрать для малого бизнеса на российских сервисах: бот на Алисе AI в Max, заявки в Яндекс Таблицу, запись через YCLIENTS, сайт. Что у нас работает, где ломается. Как сделать самому по шагам - в школе Оператор ИИ³.">
+<link rel="canonical" href="https://mishavkube.github.io/rossiya/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mishavkube.github.io/rossiya/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Всё в России: ИИ-помощник бизнеса на российских сервисах">
+<meta property="og:description" content="Алиса AI, Yandex Cloud, Max: что работает, где ломается. Как собрать самому - в школе Оператор ИИ³.">
+<style>
+/* Раскладка: стиль баннера канала «Миша в кубе» - ночной фон с сеткой, розовый неон (палитра роликов, цвет.json «ночной неон»), три варианта рядом (на телефоне друг под другом), ниже общие условия и путь после оплаты. Один тёмный вид намеренно. */
+:root{
+  --bg:#0B1422; --bg2:#0F1B2D; --card:#122036; --line:#22344F;
+  --fg:#EEF2F7; --muted:#8FA0B8; --accent:#B0BECE; --accent-ink:#1A1408; --glow:rgba(201,165,92,.22); --grad:linear-gradient(135deg,#D8BC7E,#B8914B); --gold:#C9A55C;
+  --display:"Unbounded","Helvetica Neue",Arial,sans-serif;
+  --body:"Onest","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+sup{font-size:.6em;color:var(--accent);vertical-align:super;line-height:0}
+
+/* шапка */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px;background:#000;white-space:nowrap;letter-spacing:-.02em}
+.logo sup{font-size:.55em}
+.top .who{font-weight:600}
+.top .who small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:36px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);font-size:clamp(16px,2.2vw,19px);max-width:36em;margin:0}
+.lead b{color:var(--fg);font-weight:600}
+.photo{width:180px;aspect-ratio:1;max-width:100%;border-radius:28px;overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 60px var(--glow)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* тарифы */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;align-items:start}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.plan.best{border:2px solid var(--accent);box-shadow:0 0 70px var(--glow);background:linear-gradient(180deg,#1A2B45 0%,var(--card) 45%)}
+.tag{position:absolute;top:-13px;left:22px;background:var(--grad);color:var(--accent-ink);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.num{color:var(--muted);font-size:14px;font-weight:500}
+.name{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;margin:4px 0 6px}
+.for{color:var(--muted);margin:0;font-size:15px}
+.price{display:flex;flex-direction:column;gap:2px;padding-block:14px;border-block:1px solid var(--line)}
+.price .sum{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.price .old{color:var(--muted);text-decoration:line-through;font-size:15px;margin-left:8px;font-family:var(--body);font-weight:500}
+.price .note{color:var(--muted);font-size:14px}
+.price .save{color:var(--accent);font-weight:600;font-size:14px}
+h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list li{position:relative;padding-left:24px;font-size:15px}
+.list li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--accent);transform:rotate(45deg) scale(.8)}
+.list li b{font-weight:600}
+.list .sub{color:var(--muted);font-size:14px;display:block}
+details{border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ↓"}
+details[open] summary::after{content:" ↑"}
+.roles{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px;font-size:14px;color:var(--muted)}
+.roles b{color:var(--fg);font-weight:600}
+.why{background:rgba(176,190,206,.08);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:12px 16px;border-radius:16px;text-decoration:none;font-weight:700;font-size:17px;text-align:center;transition:transform .15s,box-shadow .15s}
+.btn small{font-weight:500;font-size:14px;opacity:.8}
+.btn.main{background:var(--grad);color:var(--accent-ink)}
+.btn.ghost{border:1.5px solid var(--accent);color:var(--fg)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px var(--glow)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.stub{display:none;color:var(--muted);font-size:13px;text-align:center;margin-top:-8px}
+.stub.on{display:block}
+
+/* общие условия */
+.terms{margin-top:56px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
+.term{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--bg)}
+.term.gift{border-color:var(--accent);background:linear-gradient(135deg,#16263D,var(--bg) 70%)}
+.term .k{font-family:var(--display);font-weight:700;font-size:22px;margin:6px 0 8px;line-height:1.15}
+.term p{margin:0;color:var(--muted);font-size:15px}
+.term p b{color:var(--fg);font-weight:600}
+.small-eyebrow{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+/* путь после оплаты */
+.path{margin-top:56px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);line-height:1.15;margin:0 0 20px;text-wrap:balance}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;padding:18px 16px;border-left:2px solid var(--line);min-width:0}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-weight:700;color:var(--accent);font-size:22px;margin-bottom:8px}
+.steps b{display:block;font-weight:600;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:14.5px}
+
+.foot{margin-top:56px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+.foot p{margin:0;color:var(--muted);max-width:40em}
+.foot p b{color:var(--fg)}
+.sign{font-family:var(--display);font-weight:700;font-size:18px}
+.legal{flex-basis:100%;color:var(--muted);font-size:13px;line-height:1.5;user-select:text}
+
+
+/* общее меню и плашки - одинаковые на трёх страницах (13.12) */
+.sitebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sitenav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.sitenav a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#EEF2F7;text-decoration:none;font:600 14px/1 "Onest","Helvetica Neue",Arial,sans-serif;background:rgba(255,255,255,.03);transition:background .15s}
+.sitenav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.sitenav a:hover{background:rgba(255,255,255,.09)}
+.sitenav .n-tar{--c:#B0BECE;--ink:#0B1422}.sitenav .n-ava{--c:#C0475C;--ink:#FFFFFF}.sitenav .n-op{--c:#3E9A74;--ink:#FFFFFF}
+.sitenav a.on{background:var(--c);border-color:var(--c);color:var(--ink)}
+.sitenav a.on::before{background:currentColor}
+.xlink{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:20px;text-decoration:none;color:#F2EEE4;background:var(--xbg);border:1px solid var(--xc);margin-top:28px;transition:transform .15s}
+.xlink:hover{transform:translateY(-2px)}
+.xlink .xt{display:block;font:700 18px/1.25 "Unbounded","Helvetica Neue",Arial,sans-serif;margin-bottom:4px;color:#F7F3EA}
+.xlink .xs{color:rgba(242,238,228,.78);font-size:15px;font-family:"Onest","Helvetica Neue",Arial,sans-serif}
+.xlink .go{flex:none;font:700 15px/1 "Onest","Helvetica Neue",Arial,sans-serif;color:var(--xc);white-space:nowrap}
+.x-tar{--xbg:#14233A;--xc:#B0BECE}.x-ava{--xbg:#3D0F1B;--xc:#D6AA78}.x-op{--xbg:#123A2D;--xc:#C9A25C}.x-ru{--xbg:#3A1712;--xc:#F0A08E}
+@media (max-width:560px){.sitenav{margin-left:0;width:100%}.sitenav a{flex:1;justify-content:center;padding:10px 6px;font-size:13px}.xlink{flex-direction:column;align-items:flex-start}}
+
+/* счётчик и Премиум³ (13.12) */
+.counter{margin-top:44px;display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;padding:16px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(176,190,206,.06)}
+.counter b{font-family:var(--display);font-weight:700;font-size:18px}
+.counter b em{font-style:normal;color:var(--gold)}
+.counter span{color:var(--muted);font-size:14.5px;flex:1;min-width:260px}
+.rise{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.rise li{white-space:nowrap}
+.counter .rise b{font-family:var(--body);font-size:inherit;color:var(--fg);font-weight:600}
+.premium{margin-top:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;padding:28px;border-radius:24px;border:2px solid var(--gold);background:linear-gradient(135deg,#1C1709 0%,#121A26 60%);position:relative}
+.premium .tag{background:var(--gold);color:#1A1408}
+.premium .name{color:#F3E6C8}
+.premium .price{border-color:rgba(201,165,92,.35)}
+.premium .seats{color:var(--gold);font-weight:600;font-size:14px}
+.premium .list li::before{background:var(--gold)}
+.premium .list{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.premium .left{display:flex;flex-direction:column;gap:18px}
+@media (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.premium{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.premium .list{grid-template-columns:1fr}}
+@media (max-width:980px){
+  .plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .terms{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .hero{grid-template-columns:1fr;gap:18px;margin-top:24px}
+  .photo{width:112px;border-radius:22px;order:-1}
+  .steps{grid-template-columns:1fr}
+  .steps li{padding:12px 14px}
+  .plans{margin-top:34px;gap:28px}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+/* страница «Всё в России» (16.12.2026): общий каркас сайта, свой цвет - мягкий красный */
+.sitenav .n-ru{--c:#E0705A;--ink:#FFFFFF}
+.ru{--accent:#F0A08E;--glow:rgba(224,112,90,.20)}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pro{padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.pro b{display:block;font-family:var(--display);font-size:17px;margin-bottom:6px}
+.pro span{color:var(--muted);font-size:14.5px}
+.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.cmp td:first-child{color:var(--muted)}
+.cmp .y{color:var(--fg)} .cmp .n{color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:56px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stack span{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:var(--card)}
+.addon{margin-top:28px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:20px;border:1px dashed var(--accent);background:var(--bg)}
+.addon .k{font-family:var(--display);font-weight:700;font-size:20px}
+.addon p{margin:4px 0 0;color:var(--muted);max-width:44em}
+.addon .sum{font-family:var(--display);font-weight:600;font-size:24px;white-space:nowrap}
+.niches{color:var(--muted);margin-top:14px;font-size:15px}
+.niches b{color:var(--fg)}
+@media (max-width:980px){.plans.three{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.pros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pros{grid-template-columns:1fr}}
+/* 16.12 вечер: коротко, что нужно от вас, вопросы */
+.short{margin-top:28px;padding:20px 22px;border-radius:20px;border:1px solid var(--line);background:var(--card);max-width:60em}
+.short p{margin:0;font-size:16px}
+.short .upd{margin-top:10px;color:var(--muted);font-size:13px}
+.need{margin-top:56px}
+.need .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.faq{margin-top:56px;max-width:52em}
+.faq details{padding:14px 0;border-top:1px solid var(--line)}
+.faq summary{color:var(--fg);font-size:17px}
+.faq summary::after{color:var(--accent)}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+@media (max-width:560px){.need .list{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mishavkube.github.io/rossiya/",
+   "url": "https://mishavkube.github.io/rossiya/",
+   "name": "Всё в России: ИИ-помощник бизнеса на российских сервисах - что работает и где ломается",
+   "inLanguage": "ru",
+   "dateModified": "2026-12-17",
+   "author": {
+    "@type": "Person",
+    "name": "Михаил «Миша в кубе»",
+    "url": "https://mishavkube.github.io/",
+    "sameAs": [
+     "https://t.me/mishavkube",
+     "https://www.youtube.com/@mishavkube"
+    ]
+   }
+  },
+  {
+   "@type": "Course",
+   "name": "Школа Оператор ИИ³: блок «Всё в России»",
+   "url": "https://mishavkube.github.io/operator/",
+   "inLanguage": "ru",
+   "description": "Уроки по шагам: бот на Алисе AI в мессенджере Max, облако Яндекса в рублях, база знаний, заявки в Яндекс Таблицу, запись через YCLIENTS, где ломается. Старт школы 1 февраля 2027.",
+   "provider": {
+    "@type": "Person",
+    "name": "Михаил «Миша в кубе»",
+    "url": "https://mishavkube.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Вы соберёте мне бота на российских сервисах?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет. Готовых помощников на российских сервисах мы не продаём. Показываем, как собрать самому: по шагам, в школе Оператор ИИ³, блок «Всё в России»."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Нужна ли иностранная карта?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет. Нейросеть - Алиса AI от Яндекса, облако - Yandex Cloud, мессенджер - Max. Всё оплачивается российской картой в рублях."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Сколько стоит работа бота в месяц?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Вы платите Яндексу за ответы нейросети напрямую. На наших прогонах при небольшом потоке клиентов выходили сотни рублей в месяц. В уроке показываем, как поставить лимит бюджета и уведомление."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно обойтись без компьютера?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Пользоваться ботом - да, всё с телефона. Собирать удобнее за компьютером, Windows подойдёт, Мак не нужен."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Бот сам запишет клиента?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Пока нет. У нас бот даёт клиенту ссылку на онлайн-запись YCLIENTS, DIKIDI или Яндекс Формы и сохраняет заявку в таблицу. Записывать сам в свободное окно YCLIENTS он сможет, когда сервис откроет доступ."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что если бот ответит неправильно?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так бывает, мы это видели на прогонах. Поэтому бот отвечает только по базе знаний, а аллергии, здоровье, деньги и жалобы отдаёт человеку. Как это настроить и проверить - отдельный урок в школе."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Где хранятся данные клиентов?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "На серверах в России: облако Яндекса, Max и Яндекс Таблицы. Облако и бот оформлены на вас."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Для каких бизнесов подходит?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Для тех, кто отвечает на одни и те же вопросы и записывает клиентов: салоны, кафе, автосервисы, детские школы, студии, бюро. Мы проверили сборку на пяти тестовых бизнесах."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем это отличается от Команды³?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Бота на российских сервисах вы собираете сами по урокам. Команда³ - готовый ИИ-помощник на компьютере с десятками скиллов, его собираем мы."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Когда выйдут уроки?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Школа Оператор ИИ³ стартует 1 февраля 2027. Блок «Всё в России» выходит после того, как наш бот в Max поработает с настоящими клиентами: не учим тому, чего сами не видели."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Кто ответит на вопросы?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Поддержка только ИИ: Алёша и Алёнка в боте и ваш собственный Claude. Телефона и личной переписки с Мишей нет. Не подходит такой формат - значит, продукт вам не подходит, не покупайте."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="ru">
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><span>Миша<sup>3</sup></span></div>
+    <div class="who">Миша в кубе<small>Внедряю ИИ в малый бизнес</small></div>
+    <nav class="sitenav" aria-label="Разделы"><a class="n-tar" href="https://mishavkube.github.io/">Тарифы</a><a class="n-ru on" href="https://mishavkube.github.io/rossiya/" aria-current="page">Всё в России</a><a class="n-ava" href="https://mishavkube.github.io/avatar/">Аватары</a><a class="n-op" href="https://mishavkube.github.io/operator/">Обучение</a></nav>
+  </header>
+
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <div class="eyebrow">Всё в России · что можно собрать самому</div>
+      <h1>ИИ-помощник бизнеса на российских сервисах. <em>Что работает и где ломается</em></h1>
+      <p class="lead">Я собрал у себя ИИ-администратора в Max на Алисе AI и прогнал его на пяти тестовых бизнесах. Здесь честно: что получается, а где ломается. <b>Готовым продуктом не продаём - показываем, как сделать самому, по шагам в школе Оператор ИИ³.</b></p>
+    </div>
+  </section>
+
+  <section class="short" aria-label="Коротко">
+    <p><b>Коротко.</b> На российских сервисах можно собрать бота-справочника, ИИ-администратора в мессенджере Max, помощника по соцсетям и сайт бизнеса из одной базы знаний. Нейросеть - Алиса AI от Яндекса, облако - Yandex Cloud, оплата российской картой в рублях. Мы это не продаём и не настраиваем за вас: как собрать самому, учим в школе Оператор ИИ³, блок «Всё в России». Старт школы - 1 февраля 2027.</p>
+    <p class="upd">Обновлено 17 декабря 2026 · Автор - Михаил «Миша в кубе», внедряет ИИ в малый бизнес</p>
+  </section>
+
+  <section class="pros" aria-label="Почему российские сервисы">
+    <div class="pro"><b>Рубли</b><span>Облако Яндекса оплачивается российской картой. Долларовая карта не нужна.</span></div>
+    <div class="pro"><b>Телефон</b><span>Ботом пользуются с телефона. Компьютер нужен на время сборки, Мак не обязателен.</span></div>
+    <div class="pro"><b>Данные в России</b><span>Переписка и заявки клиентов лежат на серверах в России.</span></div>
+    <div class="pro"><b>Всё на вас</b><span>Облако, бот и сайт оформлены на вас. Ни от кого не зависите.</span></div>
+  </section>
+
+  <h2 style="margin-top:56px">Что можно собрать на российских сервисах</h2>
+  <section class="plans" style="margin-top:20px" aria-label="Что можно собрать">
+    <article class="plan">
+
+      <div><div class="num">Самое простое</div><h2 class="name">Бот-справочник</h2><p class="for">Отвечает клиентам по вашей базе в Max или ВКонтакте. Ничего лишнего - меньше ломается.</p></div>
+      <div><h3>Что умеет у нас</h3><ul class="list">
+        <li><b>Ответы по базе знаний</b><span class="sub">Услуги, цены, адрес, график. Чего нет в базе - не выдумывает.</span></li>
+        <li><b>Кнопка «Записаться»</b><span class="sub">Ведёт в вашу запись: YCLIENTS, DIKIDI или телефон.</span></li>
+        <li><b>Не знает - пересылает владельцу</b><span class="sub">Жалобы, деньги, здоровье, вопросы не из базы.</span></li>
+        <li><b>Понимает голосовые</b><span class="sub">Клиент наговорил - бот понял и ответил текстом.</span></li>
+      </ul></div>
+      <div class="why">Как это сделать по шагам - в школе Оператор ИИ³.</div>
+      <a class="btn ghost" href="https://mishavkube.github.io/operator/">В школу Оператор ИИ³<small>блок «Всё в России»</small></a>
+    </article>
+    <article class="plan best">
+      <span class="tag">Главный урок</span>
+      <div><div class="num">Администратор</div><h2 class="name">ИИ-администратор в Max</h2><p class="for">Для салонов, кафе, автосервисов, школ и всех, кто записывает клиентов.</p></div>
+      <div><h3>Что умеет у нас</h3><ul class="list">
+        <li><b>Ответы круглосуточно</b><span class="sub">Только по базе знаний: «уточню у администратора», если не знает.</span></li>
+        <li><b>Запись по ссылке</b><span class="sub">YCLIENTS, DIKIDI или Яндекс Формы.</span></li>
+        <li><b>Заявки в Яндекс Таблицу</b><span class="sub">Имя, услуга, время, вам сообщение «новый клиент».</span></li>
+        <li><b>Зовёт человека</b><span class="sub">Аллергия, здоровье, деньги, жалоба - сразу к вам.</span></li>
+        <li><b>Посты в канал Max</b><span class="sub">Надиктовали новость голосом - готовый пост с кнопкой записи.</span></li>
+      </ul></div>
+      <div class="why">Как это сделать по шагам - в школе Оператор ИИ³.</div>
+      <a class="btn ghost" href="https://mishavkube.github.io/operator/">В школу Оператор ИИ³<small>блок «Всё в России»</small></a>
+    </article>
+    <article class="plan">
+
+      <div><div class="num">Контент</div><h2 class="name">Помощник по соцсетям</h2><p class="for">Для тех, кто ведёт страницы бизнеса сам, между клиентами.</p></div>
+      <div><h3>Что умеет у нас</h3><ul class="list">
+        <li><b>Пост из голосового</b><span class="sub">30 секунд по дороге - готовый пост вашим тоном.</span></li>
+        <li><b>Ответы на отзывы</b><span class="sub">В том числе на негатив: спокойно, с предложением решить.</span></li>
+        <li><b>Рассылки и контент-план</b><span class="sub">Акции, свободные окна, план постов на неделю.</span></li>
+        <li><b>Картинки к постам</b><span class="sub">Нейросеть Яндекса рисует по описанию.</span></li>
+      </ul></div>
+      <div class="why">Как это сделать по шагам - в школе Оператор ИИ³.</div>
+      <a class="btn ghost" href="https://mishavkube.github.io/operator/">В школу Оператор ИИ³<small>блок «Всё в России»</small></a>
+    </article>
+    <article class="plan">
+
+      <div><div class="num">Из той же базы</div><h2 class="name">Сайт бизнеса</h2><p class="for">Одна страница на российском хостинге: цены на сайте и в боте всегда совпадают.</p></div>
+      <div><h3>Что умеет у нас</h3><ul class="list">
+        <li><b>Услуги, цены, карта</b><span class="sub">Всё обычным текстом, чтобы находили поиск и нейросети.</span></li>
+        <li><b>Кнопка записи</b><span class="sub">Та же ссылка, что у бота.</span></li>
+        <li><b>Яндекс Метрика</b><span class="sub">Видно, сколько людей пришло и откуда.</span></li>
+        <li><b>Страница акции</b><span class="sub">Отдельная страница под акцию или сезон.</span></li>
+      </ul></div>
+      <div class="why">Как это сделать по шагам - в школе Оператор ИИ³.</div>
+      <a class="btn ghost" href="https://mishavkube.github.io/operator/">В школу Оператор ИИ³<small>блок «Всё в России»</small></a>
+    </article>
+  </section>
+
+  <section class="path">
+    <h2>Где ломается: 4 истории с наших прогонов</h2>
+    <p class="niches" style="margin-top:-8px">Мы гоняли бота на пяти тестовых бизнесах: <b>салон красоты, кафе, автосервис, детская школа, инженерное бюро</b>. Вот что сломалось и как починили. Каждая история - отдельный урок.</p>
+  </section>
+  <section class="pros" style="margin-top:16px" aria-label="Где ломается">
+    <div class="pro"><b>Аллергия и «борщ»</b><span>Кафе: на «есть безглютеновый хлеб?» бот предложил борщ. Урок: «нет в базе» не значит «нет», аллергии - сразу человеку.</span></div>
+    <div class="pro"><b>Запрет в промпте не держит</b><span>Алиса писала то, что мы запретили. Урок: опасное и запретное отсекаем кодом, а не просьбой в промпте.</span></div>
+    <div class="pro"><b>Штампы в постах</b><span>«Отличная новость!» в каждом посте. Урок: список запрещённых фраз и одна конкретная деталь из базы.</span></div>
+    <div class="pro"><b>Лишний вызов админа</b><span>Автосервис звал человека на обычный отказ по правилам. Урок: отказ по правилам бот делает сам.</span></div>
+  </section>
+
+  <div class="tablewrap">
+    <h2>Российские сервисы или Команда³</h2>
+    <table class="cmp">
+      <thead><tr><th></th><th>Бот на российских сервисах</th><th>Команда³ и Медиа³</th></tr></thead>
+      <tbody>
+        <tr><td>Кто собирает</td><td class="y">Вы сами, по урокам школы Оператор ИИ³</td><td class="y">Мы, готовый пакет</td></tr>
+        <tr><td>Где работает</td><td class="y">Max и браузер, хватит телефона</td><td class="y">ИИ-помощник на компьютере</td></tr>
+        <tr><td>Нейросети</td><td class="y">Только российские</td><td class="y">Лучшие мировые</td></tr>
+        <tr><td>Ответы клиентам и запись</td><td class="y">Да</td><td class="y">Да</td></tr>
+        <tr><td>Посты, отзывы, рассылки</td><td class="y">Да</td><td class="y">Да</td></tr>
+        <tr><td>Файлы, документы, сметы, КП</td><td class="n">Нет</td><td class="y">Да</td></tr>
+        <tr><td>Монтаж роликов</td><td class="n">Нет</td><td class="y">Да, в Медиа³</td></tr>
+        <tr><td>Десятки скиллов под бизнес</td><td class="n">Нет, один бот под задачу</td><td class="y">Да</td></tr>
+      </tbody>
+    </table>
+    <p class="niches"><a href="https://mishavkube.github.io/" style="color:var(--accent)">Тарифы Команды³ и Медиа³ →</a></p>
+  </div>
+
+  <section class="path">
+    <h2>Что внутри блока «Всё в России»</h2>
+    <ol class="steps">
+      <li><b>База знаний</b><span>Как собрать из ваших услуг, цен и правил базу, по которой бот отвечает без выдумок.</span></li>
+      <li><b>Облако Яндекса</b><span>Алиса AI и SpeechKit, оплата в рублях, лимит бюджета и уведомление.</span></li>
+      <li><b>Бот в Max</b><span>Регистрация бизнеса через Госуслуги, бот, кнопка записи, посты в канал.</span></li>
+      <li><b>Заявки и запись</b><span>Яндекс Таблица заявок, YCLIENTS или DIKIDI, сайт из той же базы.</span></li>
+      <li><b>Где ломается</b><span>Проверки перед запуском, что делать при сбое, персональные данные.</span></li>
+    </ol>
+    <div class="stack" aria-label="Сервисы"><span>Алиса AI</span><span>YandexGPT</span><span>Yandex SpeechKit</span><span>Yandex Cloud</span><span>Max</span><span>Яндекс Таблицы</span><span>YCLIENTS</span><span>DIKIDI</span></div>
+  </section>
+
+  <a class="xlink x-op" href="https://mishavkube.github.io/operator/"><span><span class="xt">Как это сделать по шагам - в школе Оператор ИИ³</span><span class="xs">Блоки «Всё в России», «Оператор помощника», Claude, Медиа в кубе, ИИ-кино. Тарифы от 24 900 ₽, старт 1 февраля 2027</span></span><span class="go">Обучение →</span></a>
+
+  <section class="terms">
+    <div class="term gift"><div class="small-eyebrow">Честно</div><div class="k">Показываю, как сделал сам</div><p>Без обещаний результата. <b>Max, Яндекс и YCLIENTS меняются</b> - за чужие сервисы мы не отвечаем, но рассказываем, что сломалось у нас.</p></div>
+    <div class="term"><div class="small-eyebrow">Расход</div><div class="k">Облако Яндекса - в рублях</div><p>Платите за ответы нейросети напрямую Яндексу. У нас при небольшом потоке выходили сотни рублей в месяц.</p></div>
+    <div class="term"><div class="small-eyebrow">Поддержка</div><div class="k">Только ИИ</div><p>Алёша и Алёнка в боте и ваш Claude. Телефона нет. <b>Не подходит такой формат - не покупайте.</b></p></div>
+  </section>
+
+  <section class="need">
+    <h2>Что нужно, чтобы собрать самому</h2>
+    <ul class="list">
+      <li><b>ИП или самозанятость</b><span class="sub">Max подключает ботов только бизнесу: самозанятому - до 2 ботов, ИП - до 5.</span></li>
+      <li><b>Госуслуги</b><span class="sub">Через них Max проверяет бизнес, это занимает несколько дней.</span></li>
+      <li><b>Российская карта</b><span class="sub">Для оплаты облака Яндекса в рублях.</span></li>
+      <li><b>Компьютер на время сборки</b><span class="sub">Windows подойдёт. Дальше ботом пользуются с телефона.</span></li>
+    </ul>
+  </section>
+
+  <section class="faq" aria-label="Частые вопросы">
+    <h2>Частые вопросы</h2>
+    <details><summary>Вы соберёте мне бота на российских сервисах?</summary><p>Нет. Готовых помощников на российских сервисах мы не продаём. Показываем, как собрать самому: по шагам, в школе Оператор ИИ³, блок «Всё в России».</p></details>
+    <details><summary>Нужна ли иностранная карта?</summary><p>Нет. Нейросеть - Алиса AI от Яндекса, облако - Yandex Cloud, мессенджер - Max. Всё оплачивается российской картой в рублях.</p></details>
+    <details><summary>Сколько стоит работа бота в месяц?</summary><p>Вы платите Яндексу за ответы нейросети напрямую. На наших прогонах при небольшом потоке клиентов выходили сотни рублей в месяц. В уроке показываем, как поставить лимит бюджета и уведомление.</p></details>
+    <details><summary>Можно обойтись без компьютера?</summary><p>Пользоваться ботом - да, всё с телефона. Собирать удобнее за компьютером, Windows подойдёт, Мак не нужен.</p></details>
+    <details><summary>Бот сам запишет клиента?</summary><p>Пока нет. У нас бот даёт клиенту ссылку на онлайн-запись YCLIENTS, DIKIDI или Яндекс Формы и сохраняет заявку в таблицу. Записывать сам в свободное окно YCLIENTS он сможет, когда сервис откроет доступ.</p></details>
+    <details><summary>Что если бот ответит неправильно?</summary><p>Так бывает, мы это видели на прогонах. Поэтому бот отвечает только по базе знаний, а аллергии, здоровье, деньги и жалобы отдаёт человеку. Как это настроить и проверить - отдельный урок в школе.</p></details>
+    <details><summary>Где хранятся данные клиентов?</summary><p>На серверах в России: облако Яндекса, Max и Яндекс Таблицы. Облако и бот оформлены на вас.</p></details>
+    <details><summary>Для каких бизнесов подходит?</summary><p>Для тех, кто отвечает на одни и те же вопросы и записывает клиентов: салоны, кафе, автосервисы, детские школы, студии, бюро. Мы проверили сборку на пяти тестовых бизнесах.</p></details>
+    <details><summary>Чем это отличается от Команды³?</summary><p>Бота на российских сервисах вы собираете сами по урокам. Команда³ - готовый ИИ-помощник на компьютере с десятками скиллов, его собираем мы.</p></details>
+    <details><summary>Когда выйдут уроки?</summary><p>Школа Оператор ИИ³ стартует 1 февраля 2027. Блок «Всё в России» выходит после того, как наш бот в Max поработает с настоящими клиентами: не учим тому, чего сами не видели.</p></details>
+    <details><summary>Кто ответит на вопросы?</summary><p>Поддержка только ИИ: Алёша и Алёнка в боте и ваш собственный Claude. Телефона и личной переписки с Мишей нет. Не подходит такой формат - значит, продукт вам не подходит, не покупайте.</p></details>
+  </section>
+
+  <footer class="foot">
+    <p><b>Кому не подходит:</b> нужен готовый помощник «под ключ» на российских сервисах - такого мы не продаём. Нужна работа с документами и монтаж - это Команда³ и Медиа³.</p>
+    <p>Вопросы по школе - Алёше или Алёнке (ИИ): <a href="https://t.me/Komanda3_bot?start=komanda__rossiya" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@Komanda3_bot</a>, ответят круглосуточно.</p>
+    <div class="sign">Миша в кубе</div>
+    <div class="legal">Оплата картами МИР, VISA, MasterCard, через СБП и в рассрочку через систему Продамус.Платежи.<br>Документы: <a href="https://t.me/mishavkube_docs/9" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Публичная оферта</a> · <a href="https://t.me/mishavkube_docs/10" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Услуги и тарифы</a> · <a href="https://t.me/mishavkube_docs" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">все документы</a></div>
+  </footer>
+</div>
+</body>
+</html>
