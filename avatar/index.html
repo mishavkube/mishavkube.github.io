@@ -123,6 +123,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,34px);l
 .p.best::before{content:"Выгоднее";position:absolute;top:-12px;right:20px;background:var(--grad);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
 .p .nm{font-family:var(--display);font-weight:700;font-size:24px}
 .p .sum{font-family:var(--display);font-weight:600;font-size:32px}
+.p .sum small{font-size:17px;font-weight:500;font-family:var(--body)}
+.p .full{font-size:16px;font-weight:600;margin:4px 0 6px}
 .p ul{list-style:none;display:flex;flex-direction:column;gap:8px;color:#e4e0f2;font-size:15px}
 .p li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
 .p .btn{margin-top:auto}
@@ -334,7 +336,8 @@ body:not(.nopromo) .reg{display:none!important}
     <div class="prices">
       <div class="p">
         <div class="nm">Аватар из каталога</div>
-        <div class="sum">89 900 ₽</div>
+        <div class="sum">от 7 500 ₽<small> в месяц</small></div>
+        <div class="full">89 900 ₽ сразу · рассрочка до 12 месяцев без процентов</div>
         <ul>
           <li>Готовый аватар из каталога: имя, голос, 3 образа</li>
           <li>Скилл, который делает с ним видео</li>
@@ -345,7 +348,8 @@ body:not(.nopromo) .reg{display:none!important}
       </div>
       <div class="p best">
         <div class="nm">Свой аватар</div>
-        <div class="sum">139 900 ₽</div>
+        <div class="sum">от 11 700 ₽<small> в месяц</small></div>
+        <div class="full">139 900 ₽ сразу · рассрочка до 12 месяцев без процентов</div>
         <ul>
           <li>Всё из «Аватара из каталога»</li>
           <li>Новый персонаж под ваш бизнес: внешность, возраст и голос по вашей анкете</li>
