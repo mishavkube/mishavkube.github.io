@@ -174,6 +174,33 @@ footer{margin-top:40px;color:var(--muted);font-size:13.5px;text-align:center}
 .ai-say{margin-top:18px;color:var(--muted);font-size:15.5px;max-width:52em}
 .ai-say b{color:var(--fg)}
 @media (max-width:760px){.ai-tbl thead{display:none}.ai-tbl,.ai-tbl tbody,.ai-tbl tr,.ai-tbl td{display:block;width:100%}.ai-tbl tr{border-bottom:1px solid var(--line)}.ai-tbl tr:last-child{border-bottom:0}.ai-tbl td{border:0;padding:8px 16px}.ai-tbl td:first-child{padding-top:16px;white-space:normal}.ai-tbl td[data-h]::before{content:attr(data-h);display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:2px}.ai-tbl tr td:last-child{padding-bottom:16px}}
+/* читаемость 18.12: основной текст не меньше 16-17 px, для людей постарше крупнее */
+body{font-size:17px;line-height:1.6}
+.card p,.for,.list li,.faq p{font-size:17px;line-height:1.6}
+.card h3{font-size:21px}
+.label{font-size:13.5px}
+.lessons b{font-size:18px}
+.lessons span{font-size:16.5px;line-height:1.55}
+.ways .card .who{font-size:16px;padding:6px 14px;border-radius:14px;margin:4px 0 12px;color:var(--accent);border-color:var(--accent)}
+.ways .card .get{font-size:16.5px}
+.ai-tbl{font-size:16.5px}
+.ai-tbl th{font-size:14px}
+.ai-say{font-size:17px}
+.sec > p.sub{font-size:18px}
+.short p{font-size:17px}
+.short .upd{font-size:14.5px}
+.cta-row .hint,.price .note,.price .save{font-size:15.5px}
+.price .old{font-size:16px}
+.gifts{font-size:17px}
+.faq summary{font-size:18px}
+.xlink .xs{font-size:16px}
+.card .soon,.tag{font-size:13px}
+.opens{font-size:16px}
+footer{font-size:14.5px}
+.words{margin-top:22px;padding:22px 24px;border-radius:24px;border:2px solid var(--accent);background:rgba(201,162,92,.08)}
+.words p{margin:0;font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:var(--fg)}
+.words b{color:var(--accent)}
+@media (max-width:560px){body{font-size:17px}.lessons li{padding-left:64px}}
 </style>
 <script type="application/ld+json">
 {
@@ -432,11 +459,12 @@ footer{margin-top:40px;color:var(--muted);font-size:13.5px;text-align:center}
       <li><b>Смотришь видео</b><span>Как я делаю это у себя: по шагам, что нажать и что появится на экране.</span></li>
       <li><b>Приходишь в свой Claude</b><span>Помощник спрашивает: «Какое видео посмотрел? Что понял? Погнали - дай задание Claude, я смотрю».</span></li>
       <li><b>Делаешь практику</b><span>Сам, но с подсказками. Пошёл делать руками в браузере - помощник остановит: «Не надо, дай это задание Claude».</span></li>
-      <li><b>Два главных слова</b><span>«Глянь» - Claude попросил нажать, нажал и пишешь «глянь». «Дисциплина» - оплаты по датам, ключи и пароли никогда в чат, чужие скиллы без проверки не ставим.</span></li>
+      <li><b>Два главных слова</b><span>«Глянь» и «дисциплина». Зачем они - разбираем в первых уроках Базы.</span></li>
       <li><b>Подводишь итог</b><span>В конце занятия: что получилось, что было непонятно в видео. Помощник отмечает прогресс и зовёт дальше.</span></li>
       <li><b>Учишься в своём темпе</b><span>3-4 вечера в неделю по уроку. Не нужен сертификат - просто смотри видео, практика не обязательна.</span></li>
       <li class="exam"><b>Сертификат - за дело, а не за просмотр</b><span>Анкета и свой проект, практика по урокам, итоговый проект по шаблону и тест. Сдал - именной сертификат школы с номером.</span></li>
     </ol>
+    <div class="words"><p>Почему два слова - <b>«глянь»</b> и <b>«дисциплина»</b> - самые важные в работе с нейросетью: в Claude, в ChatGPT, в вайб-кодинге? <b>Узнаешь из уроков.</b></p></div>
   </section>
 
   <section class="sec">
