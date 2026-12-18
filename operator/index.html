@@ -84,6 +84,8 @@ h2 em{font-style:normal;color:var(--accent)}
 .price .sum{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .price .old{color:var(--muted);text-decoration:line-through;font-size:15px;margin-left:8px;font-family:var(--body);font-weight:500}
 .price .note{color:var(--muted);font-size:14px}
+.price .sum small{font-size:17px;font-weight:500;letter-spacing:0;font-family:var(--body)}
+.price .full{font-size:16px;font-weight:600}
 .price .save{color:var(--accent);font-weight:600;font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .list li{position:relative;padding-left:24px;font-size:15px}
@@ -443,7 +445,7 @@ footer{font-size:14.5px}
     <p class="sub">Все начинают с базы, потом выбирают своё направление. Каждый урок - видео «Миша делает у себя», текст по шагам и практика. Уроки выходят по мере записи: ещё не вышедшие отмечены «скоро».</p>
     <div class="grid3">
       <div class="card"><div class="ico" aria-hidden="true">🧱</div><h3>База - для всех</h3><p>Claude или ChatGPT от нуля, рабочая папка и сессии, что такое скиллы и как их ставить, как ставить задачу. Два главных слова: «глянь» и «дисциплина».</p></div>
-      <div class="card"><div class="ico" aria-hidden="true">💼</div><h3>ИИ в бизнес</h3><p>Ведёт Алёша. Где рутина съедает время, база знаний, бот для клиентов, заявки и запись, персональные данные по закону, работа оператора помощника. Около 2 месяцев до сертификата.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true">💼</div><h3>ИИ в бизнес</h3><p>Ведёт Алёша. Где рутина съедает время, база знаний, бот для клиентов и сайт без программиста (вайб-кодинг), заявки и запись, персональные данные по закону, работа оператора помощника. Около 2 месяцев до сертификата.</p></div>
       <div class="card"><div class="ico" aria-hidden="true">🎬</div><h3>ИИ в контент</h3><p>Ведёт Алёнка. Сценарий и суфлёр, монтаж с ИИ, рилсы, обложки, музыка в Suno, выкладка через API и проверка гипотез по статистике. Около 2,5 месяцев до сертификата.</p></div>
       <div class="card"><div class="ico" aria-hidden="true">🇷🇺</div><h3>Всё в России</h3><p>Алиса AI и облако Яндекса в рублях, бот в Max, заявки в Яндекс Таблицу, запись через YCLIENTS. Можно проходить в бесплатном ChatGPT в браузере.</p><span class="soon">после теста бота в Max</span></div>
       <div class="card"><div class="ico" aria-hidden="true">🎥</div><h3>ИИ-кино</h3><p>Серии с постоянными героями: сетка кадров, промпты, голос, музыка. Разбираем на нашем сериале «Агенты ИИ³».</p><span class="soon">скоро</span></div>
@@ -483,7 +485,7 @@ footer{font-size:14.5px}
       <div class="plan">
 
         <div><p class="name">Специальность</p><p class="for">Одно направление: бизнес, контент или Россия</p></div>
-        <div class="price"><span class="sum">24 900 ₽</span><span class="note">или от 2 100 ₽ в месяц · доступ 6 месяцев</span></div>
+        <div class="price"><span class="sum">от 2 100 ₽<small> в месяц</small></span><span class="full">24 900 ₽ сразу · рассрочка до 12 месяцев без переплаты</span><span class="note">доступ 6 месяцев</span></div>
         <ul class="list">
           <li>База: Claude или ChatGPT от нуля, сессии, скиллы, как ставить задачу</li>
           <li>Одна специальность на выбор: ИИ в бизнес, ИИ в контент или Всё в России</li>
@@ -497,7 +499,7 @@ footer{font-size:14.5px}
       <div class="plan best">
         <span class="tag">Золотая середина</span>
         <div><p class="name">Все специальности</p><p class="for">Все направления и новые уроки за год</p></div>
-        <div class="price"><span class="sum">44 900 ₽</span><span class="note">или от 3 800 ₽ в месяц · доступ 12 месяцев</span></div>
+        <div class="price"><span class="sum">от 3 800 ₽<small> в месяц</small></span><span class="full">44 900 ₽ сразу · рассрочка до 12 месяцев без переплаты</span><span class="note">доступ 12 месяцев</span></div>
         <ul class="list">
           <li>Всё из «Специальности»</li>
           <li>Все специальности: бизнес, контент, Всё в России</li>
@@ -510,7 +512,7 @@ footer{font-size:14.5px}
       <div class="plan">
 
         <div><p class="name">Все + скиллы</p><p class="for">Все направления и готовые файлы к урокам</p></div>
-        <div class="price"><span class="sum">69 900 ₽</span><span class="note">или от 5 900 ₽ в месяц · доступ 12 месяцев</span></div>
+        <div class="price"><span class="sum">от 5 900 ₽<small> в месяц</small></span><span class="full">69 900 ₽ сразу · рассрочка до 12 месяцев без переплаты</span><span class="note">доступ 12 месяцев</span></div>
         <ul class="list">
           <li>Всё из «Все специальности»</li>
           <li>Файлы-скиллы к урокам (zip): ставишь своему помощнику и не собираешь с нуля</li>
@@ -519,7 +521,7 @@ footer{font-size:14.5px}
         <a class="btn ghost" href="https://t.me/Komanda3_bot?start=shkola" target="_blank" rel="noopener">В лист ожидания</a>
       </div>
     </div>
-    <div class="card" style="margin-top:18px"><div class="label">Сначала попробовать</div><h3>База - 9 900 ₽ или от 900 ₽ в месяц, доступ 3 месяца</h3><p>Только основа: Claude или ChatGPT от нуля, рабочая папка и сессии, что такое скиллы и как их ставить, как ставить задачу и слово «глянь». Готовых файлов-скиллов в Базе нет - они в тарифе «Все + скиллы». Без специальности и именного сертификата - сертификат участника. Решишь идти дальше - вся сумма засчитается: до «Специальности» доплатишь 15 000 ₽.</p></div>
+    <div class="card" style="margin-top:18px"><div class="label">Сначала попробовать</div><h3>База - от 900 ₽ в месяц или 9 900 ₽ сразу, доступ 3 месяца</h3><p>Только основа: Claude или ChatGPT от нуля, рабочая папка и сессии, что такое скиллы и как их ставить, как ставить задачу и слово «глянь». Готовых файлов-скиллов в Базе нет - они в тарифе «Все + скиллы». Без специальности и именного сертификата - сертификат участника. Решишь идти дальше - вся сумма засчитается: до «Специальности» доплатишь 15 000 ₽.</p></div>
   </section>
 
   <section class="sec">
