@@ -203,6 +203,12 @@ footer{font-size:14.5px}
 .words p{margin:0;font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:var(--fg)}
 .words b{color:var(--accent)}
 @media (max-width:560px){body{font-size:17px}.lessons li{padding-left:64px}}
+/* 20.12: кнопка «спросить» видна на всех страницах */
+.ask{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;background:rgba(16,22,32,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(226,190,120,.55);box-shadow:0 10px 30px rgba(0,0,0,.4);color:#FFFFFF;font:600 16px/1 "Onest","Helvetica Neue",Arial,sans-serif;text-decoration:none}
+.ask svg{flex:none;width:22px;height:22px;fill:none;stroke:#E2BE78;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ask:hover{border-color:#E2BE78}.ask:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+body{padding-bottom:84px}
+@media (max-width:560px){.ask{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:15px;padding:0 16px}}
 </style>
 <script type="application/ld+json">
 {
@@ -605,5 +611,6 @@ footer{font-size:14.5px}
 
   <footer>Миша в кубе · вопросы - Алёше или Алёнке (ИИ) в Telegram: <a href="https://t.me/Komanda3_bot?start=operator__sajt" target="_blank" rel="noopener">@Komanda3_bot</a> · <a href="https://t.me/mishavkube_docs/9" target="_blank" rel="noopener">Публичная оферта</a></footer>
 </div>
+<a class="ask" href="https://t.me/Komanda3_bot?start=vopros__shkola" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 11h8M9 14h5"/></svg>Спросить Алёшу или Алёнку</a>
 </body>
 </html>
