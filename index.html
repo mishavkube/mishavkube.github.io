@@ -168,6 +168,7 @@ body{padding-top:76px}
 .have{display:grid;grid-template-columns:1fr auto;gap:clamp(32px,6vw,96px);align-items:center}
 .have .gains{grid-template-columns:1fr;gap:28px}
 .have .gain{display:grid;grid-template-columns:48px 1fr;column-gap:18px}.have .gain svg{grid-row:span 2;margin:0}
+.have .own{margin:32px 0 0;padding-top:22px;border-top:1px solid #C9D6DE;color:var(--muted)}.have .own b{color:#2F617E}.have .gain b{line-height:1.25}
 .phone{width:300px;height:600px;border-radius:52px;background:#1D1D1F;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
 .scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:linear-gradient(170deg,#DCEBFF 0%,#F5F5F7 55%,#E5F6EA 100%);padding:58px 14px 14px;text-align:center}
 .isl{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000}
@@ -567,12 +568,13 @@ body{background:var(--bg)}
 <section class="mirror"><div class="w">
   <div class="have">
   <div>
-  <h2 class="head">Что у тебя будет</h2>
+  <h2 class="head">Представь свой понедельник после&nbsp;школы</h2>
   <div class="gains">
-    <div class="gain"><svg width="40" height="40"><use href="#bot"/></svg><b>Работающая вещь</b><span>Помощник для бизнеса или свои ролики с нейросетью.</span></div>
-    <div class="gain"><svg width="40" height="40"><use href="#aim"/></svg><b>Главный навык</b><span>Ставить задачи ИИ так, чтобы он делал правильно.</span></div>
-    <div class="gain"><svg width="40" height="40"><use href="#cert"/></svg><b>Сертификат</b><span>За свой проект, а не за оплату.</span></div>
+    <div class="gain"><svg width="40" height="40"><use href="#bot"/></svg><b>Ты ещё пьёшь кофе, а&nbsp;клиенту уже ответили</b><span>Помощник сам записал его на&nbsp;субботу.</span></div>
+    <div class="gain"><svg width="40" height="40"><use href="#ok"/></svg><b>Заявки уже разобраны</b><span>Ты сразу звонишь тем, кто готов купить.</span></div>
+    <div class="gain"><svg width="40" height="40"><use href="#play"/></svg><b>Ролик готов к&nbsp;выкладке</b><span>Идея твоя, рутину сделала нейросеть.</span></div>
   </div>
+  <p class="own"><b>И&nbsp;всё это ты собрал сам.</b> Сертификат&nbsp;- за&nbsp;твой проект, а&nbsp;не&nbsp;за&nbsp;оплату.</p>
   </div>
   <div class="phone" aria-label="Пример: так выглядит день после школы">
     <div class="scr"><div class="isl"></div><div class="date">понедельник</div><div class="clock">9:41</div><div class="nots"></div></div>
@@ -668,8 +670,8 @@ document.documentElement.classList.add('js');
   // уведомления на телефоне
   var box=document.querySelector('.nots');if(!box)return;
   var N=[['А','#0071E3','Алёша','сейчас','Ответил клиенту про запись на субботу'],
-         ['3','#34C759','Урок 3','2 мин','Сдан. Твой ключ: 7K2-MX'],
          ['З','#FF9F0A','Заявки','5 мин','Разобрал 12 новых, 3 горячие'],
+         ['Р','#34C759','Ролик','20 мин','Смонтирован, можно выкладывать'],
          ['А','#AF52DE','Алёнка','10 мин','Текст поста готов, глянь'],
          ['Р','#FF375F','Ролик','вчера','Субтитры и обложка готовы'],
          ['С','#5856D6','Сертификат','вчера','Проект принят, поздравляю!']];
