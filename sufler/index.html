@@ -30,6 +30,7 @@ li{margin-bottom:6px}ul,ol{padding-left:22px;margin:0}
 #text .t{color:var(--key);font-size:.42em;font-weight:700;margin-bottom:.4em}
 #text span{color:#8c8c8c}#text .now span{color:#fff}
 #text .now span.read,#text span.read{color:#5c5c5c}
+#text span.q{color:#2f7f9e}#text .now span.q{color:#5ad1ff}#text span.q.read,#text .now span.q.read{color:#23566a}
 #text span.hint{color:var(--key)!important;font-size:.55em;font-weight:700}
 #mark{position:absolute;left:1.2%;width:14px;height:14px;border-radius:50%;background:#666}
 #mark.on{background:var(--go)}#mark.off{background:var(--bad)}
@@ -102,7 +103,7 @@ function open(s) {
   secs = p.sheets.map(sh => {
     const el = document.createElement('section');
     if (sh.title) { const t = document.createElement('div'); t.className = 't'; t.textContent = sh.title; el.append(t); }
-    for (let i = sh.w0; i < sh.w1; i++) { const w = document.createElement('span'); w.textContent = p.words[i].t; if (p.words[i].hint) w.className = 'hint'; spans[i] = w; el.append(w, ' '); }
+    for (let i = sh.w0; i < sh.w1; i++) { const w = document.createElement('span'); w.textContent = p.words[i].t; if (p.words[i].hint) w.className = 'hint'; else if (p.words[i].quote) w.className = 'q'; spans[i] = w; el.append(w, ' '); }
     $('text').append(el); return el;
   });
   $('del').hidden = !mine().some(x => x.id === s.id); warm(s);

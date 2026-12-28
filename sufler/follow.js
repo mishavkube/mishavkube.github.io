@@ -38,12 +38,33 @@ const Follow = (() => {
     return out;
   }
 
+  // Слова внутри кавычек (промпты). depth живёт между листами: длинный промпт может занять несколько
+  const quotes = () => {
+    let depth = 0;
+    return {
+      next(w) {
+        let inside = depth > 0;
+        for (let i = 0; i < w.length; i++) {
+          const c = w[i], open = c === '«' || c === '“' || c === '„' || (c === '"' && !/[a-zа-яё0-9.!?]/i.test(w[i - 1] || ''));
+          if (open) { depth++; inside = true; }
+          else if ('»”"'.includes(c)) depth = Math.max(0, depth - 1);
+        }
+        return inside;
+      },
+      // незакрытая кавычка не должна покрасить весь сценарий
+      paragraph(rest) { if (depth && !/^[^«“„]*[»”"]/.test(rest)) depth = 0; }
+    };
+  };
+
   // sheets: листы; words: слова на экране; toks: слова для сравнения с речью
   function parse(text) {
     const sheets = [], words = [], toks = [];
     let title = '';
+    const q = quotes();
     text = text.replace(/\r/g, '').replace(/[—–]/g, '-').replace(/…/g, '...');
-    for (const para of text.split(/\n\s*\n|\n(?====)|(?<====)\n/)) {
+    const paras = text.split(/\n\s*\n|\n(?====)|(?<====)\n/);
+    for (const [k, para] of paras.entries()) {
+      q.paragraph(paras.slice(k).join(' '));
       const p = para.replace(/\s+/g, ' ').trim();
       if (!p) continue;
       const h = p.match(/^===\s*(.*?)\s*===$/) || p.match(/^#+\s*(.*)$/);
@@ -52,7 +73,7 @@ const Follow = (() => {
         const s = { i: sheets.length, title, from: toks.length, to: 0, w0: words.length, w1: 0 };
         title = '';
         for (const m of piece.match(/\[[^\]]*\]|[^\s\[]+/g) || []) {
-          const hint = m[0] === '[', w = { t: m, hint, sheet: s.i };
+          const hint = m[0] === '[', w = { t: m, hint, sheet: s.i, quote: !hint && q.next(m) };
           words.push(w);
           if (!hint) for (const g of tokens(m, true)) toks.push({ n: g.replace(/ё/g, 'е'), g, w: words.length - 1, sheet: s.i });
         }
