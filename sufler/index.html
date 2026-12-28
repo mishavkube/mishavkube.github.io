@@ -43,6 +43,7 @@ li{margin-bottom:6px}ul,ol{padding-left:22px;margin:0}
 <main id="home">
   <h1>Суфлёр за голосом</h1>
   <p class="dim">Читаешь - текст идёт. Молчишь - стоит.</p>
+  <div class="row"><span class="dim">Версия 3, промпты <b style="color:#5ad1ff">голубые</b></span><button id="upd" style="flex:0 1 auto">Обновить</button></div>
   <h2>Что читаем</h2>
   <div class="scripts" id="list"><p class="dim">Загружаю тексты...</p></div>
   <h2>Добавить текст</h2>
@@ -61,7 +62,7 @@ li{margin-bottom:6px}ul,ol{padding-left:22px;margin:0}
   <div class="row"><button class="main" id="go">Слушать меня</button><button id="prev">Назад</button><button id="again">С начала листа</button><button id="next">Вперёд</button><button id="mir">Зеркало 1</button><button id="turn">Повернуть</button><button id="fm" aria-label="Буквы мельче">А-</button><button id="fp" aria-label="Буквы крупнее">А+</button><button id="wm">Уже</button><button id="wp">Шире</button><button id="hide">Скрыть</button><button id="exit">К списку</button><button id="del">Удалить текст</button></div>
   <div class="dim" id="diag"></div><span class="dim" id="key"></span>
 </div>
-<script src="follow.js"></script><script src="vosk.js"></script><script src="engine.js"></script>
+<script src="follow.js?v=3"></script><script src="vosk.js"></script><script src="engine.js?v=3"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -77,6 +78,8 @@ function drawList() {
     const b = document.createElement('button'), sm = document.createElement('small'), p = Follow.parse(s.text), at = store.get('pos.' + s.id, 0);
     b.textContent = s.name;
     sm.textContent = 'Листов: ' + p.sheets.length + (at > 0 && at < p.toks.length ? ', продолжить с листа ' + (p.toks[at].sheet + 1) : '');
+    const q = p.words.filter((w, i) => w.quote && !p.words[i - 1]?.quote).length;
+    sm.textContent += q ? ', в кавычках: ' + q : ', кавычек нет';
     b.append(sm); b.onclick = () => open(s); return b;
   }));
 }
@@ -222,6 +225,18 @@ fetch('scripts.json').then(r => r.json()).then(d => { scripts = d; }).catch(() =
   drawList();
 });
 navigator.storage?.persist?.().catch(() => {});
-navigator.serviceWorker?.register('sw.js').catch(() => {});
+// обновление: новая версия подхватывается сама, пока открыт список, а не во время съёмки
+const sw = navigator.serviceWorker, idle = () => !$('home').hidden && !$('own').value;
+if (sw) {
+  const had = !!sw.controller;
+  sw.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  sw.addEventListener('controllerchange', () => { if (had && idle()) location.reload(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && idle()) sw.getRegistration().then(r => r?.update()).catch(() => {}); });
+}
+$('upd').onclick = async () => {
+  $('upd').textContent = 'Обновляю...';
+  try { await Promise.all(['./', 'follow.js?v=3', 'engine.js?v=3', 'scripts.json'].map(f => fetch(f, { cache: 'reload' }))); await (await sw?.getRegistration())?.update(); location.reload(); }
+  catch { $('upd').textContent = 'Нет интернета'; setTimeout(() => $('upd').textContent = 'Обновить', 2500); }
+};
 }
 </script></body></html>

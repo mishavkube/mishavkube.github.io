@@ -45,9 +45,9 @@ const Follow = (() => {
       next(w) {
         let inside = depth > 0;
         for (let i = 0; i < w.length; i++) {
-          const c = w[i], open = c === '«' || c === '“' || c === '„' || (c === '"' && !/[a-zа-яё0-9.!?]/i.test(w[i - 1] || ''));
+          const c = w[i], open = '«„‹'.includes(c) || ('"“'.includes(c) && !/[a-zа-яё0-9.!?…,]/i.test(w[i - 1] || ''));
           if (open) { depth++; inside = true; }
-          else if ('»”"'.includes(c)) depth = Math.max(0, depth - 1);
+          else if ('»”“"›'.includes(c)) depth = Math.max(0, depth - 1);
         }
         return inside;
       },
