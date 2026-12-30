@@ -29,6 +29,8 @@ li{margin-bottom:6px}ul,ol{padding-left:22px;margin:0}
 #text section{padding-bottom:.75em}
 #text .t{color:var(--key);font-size:.42em;font-weight:700;margin-bottom:.4em}
 #text span{color:#8c8c8c}#text .now span{color:#fff}
+#text.pages section{display:none;padding:0}#text.pages section.now{display:block}
+#num{position:absolute;right:2%;bottom:3%;font-size:15px;color:#777}
 #text .now span.read,#text span.read{color:#5c5c5c}
 #text span.q{color:#2f7f9e}#text .now span.q{color:#5ad1ff}#text span.q.read,#text .now span.q.read{color:#23566a}
 #text span.hint{color:var(--key)!important;font-size:.55em;font-weight:700}
@@ -42,8 +44,8 @@ li{margin-bottom:6px}ul,ol{padding-left:22px;margin:0}
 </style></head><body>
 <main id="home">
   <h1>Суфлёр за голосом</h1>
-  <p class="dim">Читаешь - текст идёт. Молчишь - стоит.</p>
-  <div class="row"><span class="dim">Версия 4, промпты <b style="color:#5ad1ff">голубые</b></span><button id="upd" style="flex:0 1 auto">Обновить</button></div>
+  <p class="dim">Лист стоит на месте. Дочитал - появляется следующий.</p>
+  <div class="row"><span class="dim">Версия 5, промпты <b style="color:#5ad1ff">голубые</b></span><button id="upd" style="flex:0 1 auto">Обновить</button></div>
   <p id="got" role="status" style="color:var(--go);font-weight:700" hidden></p>
   <h2>Что читаем</h2>
   <div class="scripts" id="list"><p class="dim">Загружаю тексты...</p></div>
@@ -53,30 +55,31 @@ li{margin-bottom:6px}ul,ol{padding-left:22px;margin:0}
   <p class="dim" id="own2">Тексты хранятся только в этом телефоне.</p>
   <h2>Команды голосом</h2>
   <p class="dim">Скажи и помолчи секунду.</p>
-  <ul><li>«Назад» или «вернись к предыдущему блоку» - на лист назад</li><li>«Брак» - этот лист с начала</li><li>«Следующий лист» - вперёд</li></ul>
+  <ul><li>«Лист назад» - брак, читаю заново. Ошибся посреди листа - он начнётся сначала. Лист уже сменился - вернётся прошлый</li><li>«Следующий лист» - вперёд</li></ul>
 </main>
 <div id="stage" hidden>
-  <div id="plane"><div id="text"></div><div id="mark"></div><div id="flash" role="status"></div></div>
+  <div id="plane"><div id="text"></div><div id="mark"></div><div id="num"></div><div id="flash" role="status"></div></div>
 </div>
 <div id="panel" hidden>
   <p id="msg" role="status"></p>
-  <div class="row"><button class="main" id="go">Слушать меня</button><button id="prev">Назад</button><button id="again">С начала листа</button><button id="next">Вперёд</button><button id="mir">Зеркало 1</button><button id="turn">Повернуть</button><button id="fm" aria-label="Буквы мельче">А-</button><button id="fp" aria-label="Буквы крупнее">А+</button><button id="wm">Уже</button><button id="wp">Шире</button><button id="hide">Скрыть</button><button id="exit">К списку</button><button id="del">Удалить текст</button></div>
+  <div class="row"><button class="main" id="go">Слушать меня</button><button id="prev">Назад</button><button id="again">С начала листа</button><button id="next">Вперёд</button><button id="mir">Зеркало 1</button><button id="pages">По листам</button><button id="turn">Повернуть</button><button id="fm" aria-label="Буквы мельче">А-</button><button id="fp" aria-label="Буквы крупнее">А+</button><button id="wm">Уже</button><button id="wp">Шире</button><button id="hide">Скрыть</button><button id="exit">К списку</button><button id="del">Удалить текст</button></div>
   <div class="dim" id="diag"></div><span class="dim" id="key"></span>
 </div>
-<script src="follow.js?v=4"></script><script src="vosk.js"></script><script src="engine.js?v=4"></script>
+<script src="follow.js?v=5"></script><script src="vosk.js"></script><script src="engine.js?v=5"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('sufler.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('sufler.' + k, JSON.stringify(v)); } catch {} } };
-const set = Object.assign({ mirror: 1, along: 1, font: 44, width: 80 }, store.get('set', {}));
-let scripts = [], cur = null, tr = null, spans = [], secs = [], y = 0, target = 0, last = 0, on = false, rec = null, heard = 0, startedAt = 0, cmdTimer = 0, shown = -1;
+const set = Object.assign({ mirror: 1, along: 1, font: 44, width: 80, pages: true }, store.get('set', {}));
+let scripts = [], cur = null, tr = null, spans = [], secs = [], y = 0, target = 0, last = 0, on = false, rec = null, heard = 0, startedAt = 0, cmdTimer = 0, shown = -1, view = -1, tailTimer = 0, flipTimer = 0;
+const parse = t => Follow.parse(t, set.pages);
 
 /* ---------- список ---------- */
 const mine = () => store.get('texts', []);
 function add(name, text) { const l = mine(), id = 't' + Date.now() + l.length; l.unshift({ id, name, text }); store.set('texts', l); return l[0]; }
 function drawList() {
   $('list').replaceChildren(...[...mine(), ...scripts].map(s => {
-    const b = document.createElement('button'), sm = document.createElement('small'), p = Follow.parse(s.text), at = store.get('pos.' + s.id, 0);
+    const b = document.createElement('button'), sm = document.createElement('small'), p = parse(s.text), at = store.get('pos.' + s.id, 0);
     b.textContent = s.name;
     sm.textContent = 'Листов: ' + p.sheets.length + (at > 0 && at < p.toks.length ? ', продолжить с листа ' + (p.toks[at].sheet + 1) : '');
     const q = p.words.filter((w, i) => w.quote && !p.words[i - 1]?.quote).length;
@@ -94,7 +97,7 @@ async function pack(link) {
     const res = await fetch(m[1] + '.bin', { cache: 'no-cache' }); if (!res.ok) throw 0;
     const d = new Uint8Array(await res.arrayBuffer()), key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     const list = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12))));
-    const fresh = list.map((x, i) => ({ id: m[1] + '-' + (i + 1), name: x.n, text: x.t }));
+    const fresh = list.map((x, i) => ({ id: m[1] + '-' + (x.k || i + 1), name: x.n, text: x.t }));
     store.set('texts', [...fresh, ...mine().filter(x => !x.id.startsWith(m[1] + '-'))]);
     if (!mine().some(x => x.id === fresh[0].id)) throw 0;
     tell('Готово, текстов: ' + fresh.length + '. Выбирай и читай.'); drawList();
@@ -118,21 +121,21 @@ $('del').onclick = () => {
 
 /* ---------- экран чтения ---------- */
 function open(s) {
-  const p = Follow.parse(s.text);
+  const p = parse(s.text);
   if (!p.toks.length) return;
-  cur = s; tr = new Follow.Tracker(p);
+  cur = s; tr = new Follow.Tracker(p); tr.pages = set.pages; clearTimeout(tailTimer); clearTimeout(flipTimer);
   const at = store.get('pos.' + s.id, 0); tr.pos = at < p.toks.length ? at : 0;
   spans = []; $('text').replaceChildren();
   secs = p.sheets.map(sh => {
     const el = document.createElement('section');
     if (sh.title) { const t = document.createElement('div'); t.className = 't'; t.textContent = sh.title; el.append(t); }
-    for (let i = sh.w0; i < sh.w1; i++) { const w = document.createElement('span'); w.textContent = p.words[i].t; if (p.words[i].hint) w.className = 'hint'; else if (p.words[i].quote) w.className = 'q'; spans[i] = w; el.append(w, ' '); }
+    for (let i = sh.w0; i < sh.w1; i++) { if (sh.br?.includes(i)) el.append(document.createElement('br')); const w = document.createElement('span'); w.textContent = p.words[i].t; if (p.words[i].hint) w.className = 'hint'; else if (p.words[i].quote) w.className = 'q'; spans[i] = w; el.append(w, ' '); }
     $('text').append(el); return el;
   });
   $('del').hidden = !mine().some(x => x.id === s.id); warm(s);
   $('home').hidden = true; $('stage').hidden = false; panel(true); store.set('last', s.id);
   say('Жми «Зеркало», пока текст в стекле не станет читаться.');
-  shown = -1; layout(); y = target;
+  shown = view = -1; layout(); y = target;
 }
 function layout() {
   if (!tr) return;
@@ -143,7 +146,16 @@ function layout() {
   $('text').style.fontSize = set.font + 'px'; $('text').style.width = set.width + '%';
   $('mark').style.top = h * .36 + 'px';
   $('mir').textContent = set.mirror ? 'Зеркало ' + set.mirror : 'Без зеркала';
-  store.set('set', set); paint();
+  $('pages').textContent = set.pages ? 'По листам' : 'Плавно'; $('text').className = set.pages ? 'pages' : '';
+  view = -1; store.set('set', set); paint();
+}
+// лист целиком на экране: длинный чуть мельче, всегда по центру и неподвижен
+function fit() {
+  const h = parseFloat($('plane').style.height), el = secs[view]; let f = set.font;
+  $('text').style.fontSize = f + 'px';
+  while (el.offsetHeight > h * .92 && f > 20) $('text').style.fontSize = (f -= 2) + 'px';
+  y = target = Math.max(0, (h - el.offsetHeight) / 2);
+  $('text').style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
 }
 function paint() {
   const T = tr.s.toks, wi = tr.done ? tr.s.words.length : T[tr.pos].w, sh = tr.sheet();
@@ -152,6 +164,8 @@ function paint() {
     secs.forEach((s, i) => s.classList.toggle('now', i === sh));
     shown = wi;
   }
+  $('num').textContent = set.pages ? (sh + 1) + ' / ' + secs.length : '';
+  if (set.pages) { if (view !== sh) { view = sh; fit(); } store.set('pos.' + cur.id, tr.done ? 0 : tr.pos); return; }
   const el = spans[Math.min(wi, spans.length - 1)];
   // текущая строка всегда на одной высоте, у объектива
   target = parseFloat($('plane').style.height) * .36 - (el.offsetTop + el.offsetHeight / 2);
@@ -172,12 +186,12 @@ const say = t => { $('msg').textContent = t; $('msg').hidden = !t; };
 let mode = store.get('mode', 1), steps = [];
 const diag = t => { if (t && steps[steps.length - 1] !== t) steps.push(t); steps = steps.slice(-6); $('diag').textContent = 'Голос: ' + steps.join(' > '); };
 let ft; const flash = t => { $('flash').textContent = t; clearTimeout(ft); ft = setTimeout(() => $('flash').textContent = '', 1300); };
-function move(name) { clearTimeout(cmdTimer); cmdTimer = 0; tr.run(name); flash({ prev: 'Лист назад', restart: 'Лист с начала', next: 'Вперёд' }[name]); paint(); }
+function move(name) { clearTimeout(tailTimer); clearTimeout(flipTimer); clearTimeout(cmdTimer); cmdTimer = 0; tr.run(name); flash({ back: 'Лист назад', prev: 'Лист назад', restart: 'Лист с начала', next: 'Вперёд' }[name]); paint(); }
 
 /* ---------- голос ---------- */
 const Rec = Engine.Rec;
 // модель грузится один раз и остаётся в телефоне
-function warm(s) { Engine.script = Follow.parse(s.text).toks.map(t => t); Engine.load(p => say(p < 1 ? 'Загружаю распознавание речи: ' + Math.round(p * 100) + '%. Это один раз.' : 'Готовлю распознавание...')).then(() => { if (!on && tr) say('Жми «Зеркало», пока текст в стекле не станет читаться. Потом «Слушать меня».'); }).catch(e => { say('Распознавание не загрузилось. Проверь интернет и открой текст ещё раз.'); diag('ошибка ' + e.message); }); }
+function warm(s) { Engine.script = parse(s.text).toks.map(t => t); Engine.load(p => say(p < 1 ? 'Загружаю распознавание речи: ' + Math.round(p * 100) + '%. Это один раз.' : 'Готовлю распознавание...')).then(() => { if (!on && tr) say('Жми «Зеркало», пока текст в стекле не станет читаться. Потом «Слушать меня».'); }).catch(e => { say('Распознавание не загрузилось. Проверь интернет и открой текст ещё раз.'); diag('ошибка ' + e.message); }); }
 function listen() {
   if (!on) return;
   const r = rec = new Rec();
@@ -193,7 +207,14 @@ function listen() {
     startedAt = Date.now();
     let s = ''; for (let i = 0; i < e.results.length; i++) s += ' ' + e.results[i][0].transcript;
     steps = []; diag('слышу «' + s.trim().split(/\s+/).slice(-5).join(' ') + '»');
-    if (tr.hear(s)) paint();
+    const was = tr.sheet(), moved = tr.hear(s);
+    clearTimeout(tailTimer);
+    if (set.pages) {
+      // последнее слово услышано - короткий вдох и следующий лист
+      if (moved && tr.sheet() > was) { clearTimeout(flipTimer); flipTimer = setTimeout(() => tr && paint(), 250); }
+      else if (moved) { clearTimeout(flipTimer); paint(); }
+      if (tr.tail()) tailTimer = setTimeout(() => { if (on && tr.tail()) { tr.go(tr.s.sheets[tr.sheet()].to); paint(); } }, 2000);
+    } else if (moved) paint();
     clearTimeout(cmdTimer); cmdTimer = 0;
     const c = tr.command();
     if (c) cmdTimer = setTimeout(() => { const n = tr.command(); if (on && n && n.tail === c.tail) move(n.name); }, c.wait);
@@ -209,7 +230,7 @@ function listen() {
   r.onend = () => { if (r === rec && on) { diag('сеанс закрыт'); $('mark').className = ''; setTimeout(() => r === rec && listen(), got ? 120 : 600); } };
   try { r.start(); } catch { setTimeout(() => r === rec && listen(), 600); }
 }
-function stop() { on = false; clearTimeout(cmdTimer); const r = rec; rec = null; try { r && r.abort(); } catch {} $('mark').className = 'off'; $('go').textContent = 'Слушать меня'; lock(false); }
+function stop() { on = false; clearTimeout(cmdTimer); clearTimeout(tailTimer); const r = rec; rec = null; try { r && r.abort(); } catch {} $('mark').className = 'off'; $('go').textContent = 'Слушать меня'; lock(false); }
 function start() { on = true; heard = 0; steps = []; $('go').textContent = 'Пауза'; say('Читай вслух. Панель спрячется сама, как только я тебя услышу.'); listen(); lock(true); }
 const toggle = () => on ? (stop(), flash('Пауза')) : start();
 // зависший сеанс: Safari иногда молчит без ошибки
@@ -227,6 +248,7 @@ $('go').onclick = toggle; $('prev').onclick = () => move('prev'); $('again').onc
 $('hide').onclick = () => panel(false);
 $('exit').onclick = () => { stop(); tr = null; $('stage').hidden = true; panel(false); $('home').hidden = false; store.set('last', ''); drawList(); };
 $('mir').onclick = () => { set.mirror = (set.mirror + 1) % 3; layout(); };
+$('pages').onclick = () => { set.pages = !set.pages; stop(); open(cur); };
 $('turn').onclick = () => { set.along = set.along ? 0 : 1; layout(); y = target; };
 const step = (k, d, lo, hi) => () => { set[k] = Math.max(lo, Math.min(hi, set[k] + d)); layout(); y = target; };
 $('fm').onclick = step('font', -4, 24, 90); $('fp').onclick = step('font', 4, 24, 90); $('wm').onclick = step('width', -6, 44, 92); $('wp').onclick = step('width', 6, 44, 92);
@@ -255,7 +277,7 @@ if (sw) {
 }
 $('upd').onclick = async () => {
   $('upd').textContent = 'Обновляю...';
-  try { await Promise.all(['./', 'follow.js?v=4', 'engine.js?v=4', 'scripts.json'].map(f => fetch(f, { cache: 'reload' }))); await (await sw?.getRegistration())?.update(); location.reload(); }
+  try { await Promise.all(['./', 'follow.js?v=5', 'engine.js?v=5', 'scripts.json'].map(f => fetch(f, { cache: 'reload' }))); await (await sw?.getRegistration())?.update(); location.reload(); }
   catch { $('upd').textContent = 'Нет интернета'; setTimeout(() => $('upd').textContent = 'Обновить', 2500); }
 };
 }

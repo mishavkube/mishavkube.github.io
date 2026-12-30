@@ -57,7 +57,7 @@ const Follow = (() => {
   };
 
   // sheets: листы; words: слова на экране; toks: слова для сравнения с речью
-  function parse(text) {
+  function parse(text, join) {
     const sheets = [], words = [], toks = [];
     let title = '';
     const q = quotes();
@@ -81,7 +81,21 @@ const Follow = (() => {
         if (s.to > s.from) sheets.push(s); else words.length = s.w0;
       }
     }
-    return { sheets, words, toks };
+    return join ? joinShort({ sheets, words, toks }) : { sheets, words, toks };
+  }
+
+  // Короткие соседние фразы держим на одном листе, каждую с новой строки: иначе листы мелькают.
+  // Реплика Алёнки, поворот и новая сцена всегда начинают новый лист
+  function joinShort(s) {
+    const len = x => s.words.slice(x.w0, x.w1).reduce((a, w) => a + (w.hint ? w.t.length * .4 : w.t.length + 1), 0);
+    const out = [];
+    for (const x of s.sheets) {
+      const p = out[out.length - 1], hint = s.words.slice(x.w0, x.w1).filter(w => w.hint).map(w => w.t).join(' ');
+      if (p && !x.title && !/АЛЁНКА|ПОВОРОТ|СТОП|дубль/i.test(hint) && Math.min(len(p), len(x)) < 50 && len(p) + len(x) <= 125) { p.br.push(x.w0); p.to = x.to; p.w1 = x.w1; }
+      else out.push({ ...x, i: out.length, br: [] });
+    }
+    for (const x of out) { for (let i = x.w0; i < x.w1; i++) s.words[i].sheet = x.i; for (let i = x.from; i < x.to; i++) s.toks[i].sheet = x.i; }
+    return { ...s, sheets: out };
   }
 
   function lev(a, b, max) {
@@ -133,14 +147,14 @@ const Follow = (() => {
   const TAIL = [
     ['next', /(^| )следующ[а-я]* (блок[а-я]*|лист[а-я]*|страниц[а-я]*|абзац[а-я]*)$/, 400],
     ['prev', /(^| )(предыдущ[а-я]*|прошл[а-я]*) (блок[а-я]*|лист[а-я]*|страниц[а-я]*|абзац[а-я]*)$/, 400],
-    ['prev', /(^| )(верни[а-я]*|вернемся|вернуться|отмотай|листай|давай) (назад|обратно)$/, 400],
+    ['back', /(^| )(верни[а-я]*|вернемся|вернуться|отмотай|листай|давай) (назад|обратно)$/, 400],
     ['restart', /(^| )(лист|блок|давай|начн[а-я]*) (сначала|с начала|заново)$/, 400],
-    ['restart', /(^| )брак$/, 450],
-    ['prev', /(^| )назад$/, 700]
+    ['back', /(^| )лист назад$/, 400],
+    ['back', /(^| )назад$/, 700]
   ];
 
   class Tracker {
-    constructor(script) { this.s = script; this.pos = 0; this.used = 0; this.words = []; this.lost = 0; this.seen = 0; this.lastCmd = ''; }
+    constructor(script) { this.s = script; this.pos = 0; this.used = 0; this.words = []; this.lost = 0; this.seen = 0; this.lastCmd = ''; this.pages = false; }
     sheet(pos = this.pos) { const t = this.s.toks[Math.min(pos, this.s.toks.length - 1)]; return t ? t.sheet : 0; }
     get done() { return this.pos >= this.s.toks.length; }
     newSession() { this.used = 0; this.words = []; this.seen = 0; this.lastCmd = ''; }
@@ -150,11 +164,13 @@ const Follow = (() => {
       this.words = tokens(text);
       if (this.used > this.words.length) this.used = this.words.length;
       const sp = this.words.slice(this.used).slice(-8), T = this.s.toks, pos = this.pos;
+      // по листам: следующий лист ещё не виден, значит и прочитать его нельзя
+      const end = this.pages && !this.done ? this.s.sheets[this.sheet()].to : T.length;
       if (!sp.length) return false;
       this.lost += Math.max(0, this.words.length - this.seen);
       this.seen = this.words.length;
 
-      let b = align(sp, T, Math.max(0, pos - 10), Math.min(T.length, pos + 30), pos), to = -1;
+      let b = align(sp, T, Math.max(0, pos - 10), Math.min(end, pos + 30), pos), to = -1;
       if (b.j >= pos) {
         const adv = b.j - pos + 1;
         const word = T[b.j].n.length;
@@ -165,7 +181,7 @@ const Follow = (() => {
         // Перечитывает кусок заново без команды или ушёл далеко: нужно уверенное совпадение
         const wide = this.lost >= 7, cur = this.sheet(), sh = this.s.sheets;
         const lo = wide ? Math.max(0, pos - 150) : sh[Math.max(0, cur - 1)].from;
-        const hi = wide ? Math.min(T.length, pos + 150) : pos;
+        const hi = wide ? Math.min(end, pos + 150) : pos;
         b = align(sp, T, lo, hi, pos);
         if (b.count >= 4 && b.score >= 3.2 && (b.j <= pos - 6 || b.j >= pos)) to = b.j + 1;
       }
@@ -175,15 +191,23 @@ const Follow = (() => {
       return true;
     }
 
+    // Дочитал и замолчал, а последние слова не расслышаны: лист можно менять по тишине
+    tail() {
+      if (this.done) return false;
+      const x = this.s.sheets[this.sheet()], left = x.to - this.pos, read = this.pos - x.from;
+      return x.to - x.from <= 3 ? this.lost > 0 : read > 3 && left <= 2;
+    }
+
     // Команда в самом конце речи. wait: сколько тишины нужно после неё
     command() {
       const tail = this.words.slice(this.used).slice(-5).join(' ');
       if (!tail || tail === this.lastCmd) return null;
       for (const [name, re, wait] of TAIL) {
         if (!re.test(tail)) continue;
-        const last = tail.split(' ').pop();
+        const last = tail.split(' ').pop(), near = this.s.toks.slice(Math.max(0, this.pos - 5), this.pos + 9);
+        if (/лист назад$/.test(tail)) return near.some((t, i) => t.n === 'лист' && near[i + 1]?.n === 'назад') ? null : { name, wait, tail };
         // то же слово стоит в самом тексте рядом - это чтение, а не команда
-        if (this.s.toks.slice(Math.max(0, this.pos - 5), this.pos + 9).some(t => t.n === last)) return null;
+        if (near.some(t => t.n === last)) return null;
         return { name, wait, tail };
       }
       return null;
@@ -191,11 +215,16 @@ const Follow = (() => {
     run(name) {
       const sh = this.s.sheets; let k = this.sheet();
       const read = this.pos - sh[k].from, left = sh[k].to - this.pos;
+      // «лист назад»: ошибся посреди листа - он же с начала; лист уже сменился - предыдущий
+      if (name === 'back') {
+        this.go(sh[Math.max(0, this.done || read >= 2 ? k : k - 1)].from);
+        this.lastCmd = this.words.slice(-5).join(' '); return;
+      }
       if (this.done) k = sh.length;                          // текст кончился: «текущий» лист уже прочитан
       else if (read > 3 && left <= 2 && name !== 'restart') k += 1; // последние слова не расслышаны
       if (name === 'next') k = this.done ? k : Math.min(sh.length - 1, k + (left <= 2 && read > 3 ? 0 : 1));
       else if (name === 'prev') k -= 1;
-      else if (name === 'restart' && (this.done || read === 0)) k -= 1; // «брак» сразу после листа - про него
+      else if (name === 'restart' && (this.done || read === 0)) k -= 1; // сразу после листа - про него
       this.go(sh[Math.max(0, Math.min(sh.length - 1, k))].from);
       this.lastCmd = this.words.slice(-5).join(' ');
     }
