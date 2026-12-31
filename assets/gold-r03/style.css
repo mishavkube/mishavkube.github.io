@@ -10,5 +10,5 @@ section{margin:95px 0 0;scroll-margin:20px}h2{font-size:clamp(40px,4vw,58px);mar
 
 /* интеграция: якоря старых ссылок, документы в подвале, кнопки в окне задания */
 .old{display:block;height:0;scroll-margin:20px}.docs{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0 0 28px;font-size:14px;color:#465b71}.docs a,details p a{text-decoration:underline;text-underline-offset:3px}
-#inside .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#inside .act .light{background:#e6eef7;color:#142339;box-shadow:none}#inside a.primary{margin:0;padding:17px 26px;font-size:16px}#inside h3{outline:none}dialog form{text-align:right}
+#inside .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#inside .act .light{background:#e6eef7;color:#142339;box-shadow:none}#inside .act .lnk{background:none;box-shadow:none;color:#24507c;text-decoration:underline;text-underline-offset:4px;padding:17px 8px}#inside a.primary{margin:0;padding:17px 26px;font-size:16px}#inside h3{outline:none}dialog form{text-align:right}
 @media(max-width:820px){.docs{justify-content:center;text-align:center}}
